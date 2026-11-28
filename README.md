@@ -1,4 +1,8 @@
-# Aksara UI
+<p align="center">
+  <img src="src/docs/android-chrome-192x192.png" alt="Aksara UI" width="96" height="96" />
+</p>
+
+<h1 align="center">Aksara UI</h1>
 
 A CSS and TypeScript UI framework that runs from static files. You get Bootstrap-style component classes and Tailwind-style utilities, with no build step required in production.
 

@@ -50,6 +50,24 @@ body {
   flex-shrink: 0;
 }
 
+/* The brand icon image carries its own shape and colors. */
+img.docs-mark {
+  display: block;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  border-radius: 0;
+  background: none;
+}
+
+/* The letter in the icon is transparent: on dark themes give it the same white it has on light. */
+[data-theme="dark"] img.docs-mark,
+.dark img.docs-mark {
+  border-radius: 7px;
+  background: #ffffff;
+}
+
 .docs-mark {
   display: inline-flex;
   align-items: center;
