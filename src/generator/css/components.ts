@@ -14,44 +14,46 @@ import {
 } from "./core";
 
 export function addComponents(): void {
+  // Button heights per size match the form controls (form-control / form-select / Tom Select):
+  // xs 26, sm 31, md 42, lg 48, xl 56, 2xl 64px, so buttons, inputs and selects line up in a row.
   add(
     "btn",
-    "position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.375rem;border:1px solid transparent;border-radius:var(--aksara-control-radius,.625rem);padding:.5rem .875rem;font:inherit;font-size:.875rem;font-weight:600;line-height:1.25;letter-spacing:-.005em;white-space:nowrap;text-decoration:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color var(--aksara-duration,.18s) var(--aksara-ease,ease),background-color var(--aksara-duration,.18s) var(--aksara-ease,ease),border-color var(--aksara-duration,.18s) var(--aksara-ease,ease),box-shadow var(--aksara-duration,.18s) var(--aksara-ease,ease),transform .12s var(--aksara-ease,ease)"
+    "position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:42px;border:1px solid transparent;border-radius:var(--aksara-control-radius,.625rem);padding:.5rem .875rem;font:inherit;font-size:.875rem;font-weight:600;line-height:1.25;letter-spacing:-.005em;white-space:nowrap;text-decoration:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color var(--aksara-duration,.18s) var(--aksara-ease,ease),background-color var(--aksara-duration,.18s) var(--aksara-ease,ease),border-color var(--aksara-duration,.18s) var(--aksara-ease,ease),box-shadow var(--aksara-duration,.18s) var(--aksara-ease,ease),transform .12s var(--aksara-ease,ease)"
   );
-  add("btn-xs", "min-height:1.5rem;padding:.125rem .375rem;font-size:.75rem");
-  add("btn-sm", "min-height:1.75rem;padding:.25rem .5rem;font-size:.8125rem");
-  add("btn-md", "min-height:2.375rem;padding:.5rem .875rem;font-size:.875rem");
-  add("btn-lg", "min-height:2.875rem;padding:.75rem 1.125rem;font-size:1.0625rem");
-  add("btn-xl", "min-height:3.375rem;padding:.875rem 1.375rem;font-size:1.25rem");
-  add("btn-2xl", "min-height:3.875rem;padding:1rem 1.625rem;font-size:1.5rem");
+  add("btn-xs", "min-height:26px;padding:.125rem .375rem;font-size:.75rem");
+  add("btn-sm", "min-height:31px;padding:.25rem .5rem;font-size:.8125rem");
+  add("btn-md", "min-height:42px;padding:.5rem .875rem;font-size:.875rem");
+  add("btn-lg", "min-height:48px;padding:.75rem 1.125rem;font-size:1.0625rem");
+  add("btn-xl", "min-height:56px;padding:.875rem 1.375rem;font-size:1.25rem");
+  add("btn-2xl", "min-height:64px;padding:1rem 1.625rem;font-size:1.5rem");
   add("btn-block", "display:flex;width:100%");
   add(
     "btn-icon",
-    "inline-size:2.375rem;block-size:2.375rem;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0"
+    "inline-size:42px;block-size:42px;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0"
   );
   addRaw(
     ".btn-xs.btn-icon",
-    "inline-size:1.5rem;block-size:1.5rem;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0"
+    "inline-size:26px;block-size:26px;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0"
   );
   addRaw(
     ".btn-sm.btn-icon",
-    "inline-size:1.75rem;block-size:1.75rem;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0"
+    "inline-size:31px;block-size:31px;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0"
   );
   addRaw(
     ".btn-md.btn-icon",
-    "inline-size:2.375rem;block-size:2.375rem;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0"
+    "inline-size:42px;block-size:42px;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0"
   );
   addRaw(
     ".btn-lg.btn-icon",
-    "inline-size:2.875rem;block-size:2.875rem;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0"
+    "inline-size:48px;block-size:48px;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0"
   );
   addRaw(
     ".btn-xl.btn-icon",
-    "inline-size:3.375rem;block-size:3.375rem;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0"
+    "inline-size:56px;block-size:56px;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0"
   );
   addRaw(
     ".btn-2xl.btn-icon",
-    "inline-size:3.875rem;block-size:3.875rem;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0"
+    "inline-size:64px;block-size:64px;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0"
   );
   addRaw(
     ".btn.rounded-circle,button.rounded-circle,a.btn.rounded-circle",
@@ -59,31 +61,31 @@ export function addComponents(): void {
   );
   addRaw(
     '.btn.rounded-circle:not(.btn-icon):not([class*="w-"]):not([style*="width"])',
-    "inline-size:2.375rem;block-size:2.375rem;padding:0"
+    "inline-size:42px;block-size:42px;padding:0"
   );
   addRaw(
     '.btn.btn-xs.rounded-circle:not(.btn-icon):not([class*="w-"]):not([style*="width"])',
-    "inline-size:1.5rem;block-size:1.5rem;padding:0"
+    "inline-size:26px;block-size:26px;padding:0"
   );
   addRaw(
     '.btn.btn-sm.rounded-circle:not(.btn-icon):not([class*="w-"]):not([style*="width"])',
-    "inline-size:1.75rem;block-size:1.75rem;padding:0"
+    "inline-size:31px;block-size:31px;padding:0"
   );
   addRaw(
     '.btn.btn-md.rounded-circle:not(.btn-icon):not([class*="w-"]):not([style*="width"])',
-    "inline-size:2.375rem;block-size:2.375rem;padding:0"
+    "inline-size:42px;block-size:42px;padding:0"
   );
   addRaw(
     '.btn.btn-lg.rounded-circle:not(.btn-icon):not([class*="w-"]):not([style*="width"])',
-    "inline-size:2.875rem;block-size:2.875rem;padding:0"
+    "inline-size:48px;block-size:48px;padding:0"
   );
   addRaw(
     '.btn.btn-xl.rounded-circle:not(.btn-icon):not([class*="w-"]):not([style*="width"])',
-    "inline-size:3.375rem;block-size:3.375rem;padding:0"
+    "inline-size:56px;block-size:56px;padding:0"
   );
   addRaw(
     '.btn.btn-2xl.rounded-circle:not(.btn-icon):not([class*="w-"]):not([style*="width"])',
-    "inline-size:3.875rem;block-size:3.875rem;padding:0"
+    "inline-size:64px;block-size:64px;padding:0"
   );
   add("btn-ghost", "color:var(--aksara-text-body);background:transparent;border-color:transparent");
   add("btn-subtle", "color:var(--aksara-text-body);background:var(--aksara-bg-subtle);border-color:transparent");
@@ -130,51 +132,51 @@ export function addComponents(): void {
   );
   addRaw(
     ".btn-group-xs>.btn,.btn-group-xs>.btn-group>.btn,.btn-group-xs>.btn-group-vertical>.btn",
-    "min-height:1.5rem;padding:.125rem .375rem;font-size:.75rem"
+    "min-height:26px;padding:.125rem .375rem;font-size:.75rem"
   );
   addRaw(
     ".btn-group-xs>.btn-icon,.btn-group-xs>.btn.btn-icon,.btn-group-xs>.btn-group>.btn-icon,.btn-group-xs>.btn-group>.btn.btn-icon,.btn-group-xs>.btn-group-vertical>.btn-icon,.btn-group-xs>.btn-group-vertical>.btn.btn-icon",
-    "inline-size:1.5rem;block-size:1.5rem"
+    "inline-size:26px;block-size:26px"
   );
   addRaw(
     ".btn-group-sm>.btn,.btn-group-sm>.btn-group>.btn,.btn-group-sm>.btn-group-vertical>.btn",
-    "min-height:1.75rem;padding:.25rem .5rem;font-size:.8125rem"
+    "min-height:31px;padding:.25rem .5rem;font-size:.8125rem"
   );
   addRaw(
     ".btn-group-sm>.btn-icon,.btn-group-sm>.btn.btn-icon,.btn-group-sm>.btn-group>.btn-icon,.btn-group-sm>.btn-group>.btn.btn-icon,.btn-group-sm>.btn-group-vertical>.btn-icon,.btn-group-sm>.btn-group-vertical>.btn.btn-icon",
-    "inline-size:1.75rem;block-size:1.75rem"
+    "inline-size:31px;block-size:31px"
   );
   addRaw(
     ".btn-group-md>.btn,.btn-group-md>.btn-group>.btn,.btn-group-md>.btn-group-vertical>.btn",
-    "min-height:2.375rem;padding:.5rem .875rem;font-size:.875rem"
+    "min-height:42px;padding:.5rem .875rem;font-size:.875rem"
   );
   addRaw(
     ".btn-group-md>.btn-icon,.btn-group-md>.btn.btn-icon,.btn-group-md>.btn-group>.btn-icon,.btn-group-md>.btn-group>.btn.btn-icon,.btn-group-md>.btn-group-vertical>.btn-icon,.btn-group-md>.btn-group-vertical>.btn.btn-icon",
-    "inline-size:2.375rem;block-size:2.375rem"
+    "inline-size:42px;block-size:42px"
   );
   addRaw(
     ".btn-group-lg>.btn,.btn-group-lg>.btn-group>.btn,.btn-group-lg>.btn-group-vertical>.btn",
-    "min-height:2.875rem;padding:.75rem 1.125rem;font-size:1.0625rem"
+    "min-height:48px;padding:.75rem 1.125rem;font-size:1.0625rem"
   );
   addRaw(
     ".btn-group-lg>.btn-icon,.btn-group-lg>.btn.btn-icon,.btn-group-lg>.btn-group>.btn-icon,.btn-group-lg>.btn-group>.btn.btn-icon,.btn-group-lg>.btn-group-vertical>.btn-icon,.btn-group-lg>.btn-group-vertical>.btn.btn-icon",
-    "inline-size:2.875rem;block-size:2.875rem"
+    "inline-size:48px;block-size:48px"
   );
   addRaw(
     ".btn-group-xl>.btn,.btn-group-xl>.btn-group>.btn,.btn-group-xl>.btn-group-vertical>.btn",
-    "min-height:3.375rem;padding:.875rem 1.375rem;font-size:1.25rem"
+    "min-height:56px;padding:.875rem 1.375rem;font-size:1.25rem"
   );
   addRaw(
     ".btn-group-xl>.btn-icon,.btn-group-xl>.btn.btn-icon,.btn-group-xl>.btn-group>.btn-icon,.btn-group-xl>.btn-group>.btn.btn-icon,.btn-group-xl>.btn-group-vertical>.btn-icon,.btn-group-xl>.btn-group-vertical>.btn.btn-icon",
-    "inline-size:3.375rem;block-size:3.375rem"
+    "inline-size:56px;block-size:56px"
   );
   addRaw(
     ".btn-group-2xl>.btn,.btn-group-2xl>.btn-group>.btn,.btn-group-2xl>.btn-group-vertical>.btn",
-    "min-height:3.875rem;padding:1rem 1.625rem;font-size:1.5rem"
+    "min-height:64px;padding:1rem 1.625rem;font-size:1.5rem"
   );
   addRaw(
     ".btn-group-2xl>.btn-icon,.btn-group-2xl>.btn.btn-icon,.btn-group-2xl>.btn-group>.btn-icon,.btn-group-2xl>.btn-group>.btn.btn-icon,.btn-group-2xl>.btn-group-vertical>.btn-icon,.btn-group-2xl>.btn-group-vertical>.btn.btn-icon",
-    "inline-size:3.875rem;block-size:3.875rem"
+    "inline-size:64px;block-size:64px"
   );
   addRaw(".btn:focus-visible", "outline:0;box-shadow:var(--aksara-ring)");
   addRaw(".btn:active:not(:disabled):not(.disabled)", "transform:scale(.98)");
@@ -201,9 +203,15 @@ export function addComponents(): void {
     addRaw(`.btn-outline-${name}:hover`, `background-color:${colorValue(name, 8)};border-color:${colorValue(name)}`);
     addRaw(`.btn-soft-${name}:hover`, `background-color:${colorValue(name, 18)}`);
     addRaw(`.btn-ghost-${name}:hover`, `background-color:${colorValue(name, 10)}`);
+    // Focus rings are inset (never clipped by an overflow:hidden container). On a solid fill the
+    // ring uses the fill's foreground colour so it stays visible.
     addRaw(
-      `.btn-${name}:focus-visible,.btn-outline-${name}:focus-visible,.btn-soft-${name}:focus-visible,.btn-ghost-${name}:focus-visible`,
-      `box-shadow:0 0 0 var(--aksara-ring-width,3px) ${colorValue(name, 28)}`
+      `.btn-${name}:focus-visible`,
+      `box-shadow:inset 0 0 0 var(--aksara-ring-width,2px) color-mix(in srgb,${readableText(name)} 70%,transparent)`
+    );
+    addRaw(
+      `.btn-outline-${name}:focus-visible,.btn-soft-${name}:focus-visible,.btn-ghost-${name}:focus-visible`,
+      `box-shadow:inset 0 0 0 var(--aksara-ring-width,2px) ${colorValue(name, 45)}`
     );
   }
   // Adjacent solid buttons in a group (split buttons) get a visible divider.
@@ -770,7 +778,7 @@ export function addComponents(): void {
   );
   add("accordion-panel", "padding:0 1.25rem 1.25rem;color:var(--aksara-text-subtle);line-height:1.6");
   addRaw(".accordion-button:hover", "background:var(--aksara-surface-hover)");
-  addRaw(".accordion-button:focus-visible", "outline:0;box-shadow:inset var(--aksara-ring)");
+  addRaw(".accordion-button:focus-visible", "outline:0;box-shadow:var(--aksara-ring)");
   addRaw(".accordion-item:last-child", "border-block-end:0");
   add(
     "accordion-separated",
@@ -1123,22 +1131,23 @@ export function addComponents(): void {
   addRaw("[dir='rtl'] .breadcrumb-arrow .breadcrumb-item+ .breadcrumb-item::before", "content:'\\2039'");
   addRaw(".breadcrumb a", "color:inherit;text-decoration:none;transition:color .15s ease");
   addRaw(".breadcrumb a:hover", "color:var(--aksara-text-body)");
+  // Page links per size match buttons and form controls (xs 26 … 2xl 64px).
   add("pagination", "display:flex;gap:.25rem;list-style:none;padding:0;margin:0");
   add("pagination-xs", "gap:.125rem");
-  addRaw(".pagination-xs .page-link", "min-width:1.5rem;height:1.5rem;padding:0 .375rem;font-size:.75rem");
+  addRaw(".pagination-xs .page-link", "min-width:26px;height:26px;padding:0 .375rem;font-size:.75rem");
   add("pagination-sm", "gap:.2rem");
-  addRaw(".pagination-sm .page-link", "min-width:1.875rem;height:1.875rem;padding:0 .5rem;font-size:.8125rem");
+  addRaw(".pagination-sm .page-link", "min-width:31px;height:31px;padding:0 .5rem;font-size:.8125rem");
   add("pagination-md", "gap:.25rem");
-  addRaw(".pagination-md .page-link", "min-width:2.25rem;height:2.25rem;padding:0 .625rem;font-size:.875rem");
+  addRaw(".pagination-md .page-link", "min-width:42px;height:42px;padding:0 .625rem;font-size:.875rem");
   add("pagination-lg", "gap:.375rem");
-  addRaw(".pagination-lg .page-link", "min-width:2.75rem;height:2.75rem;padding:0 .875rem;font-size:1.0625rem");
+  addRaw(".pagination-lg .page-link", "min-width:48px;height:48px;padding:0 .875rem;font-size:1.0625rem");
   add("pagination-xl", "gap:.5rem");
-  addRaw(".pagination-xl .page-link", "min-width:3.25rem;height:3.25rem;padding:0 1rem;font-size:1.25rem");
+  addRaw(".pagination-xl .page-link", "min-width:56px;height:56px;padding:0 1rem;font-size:1.25rem");
   add("pagination-2xl", "gap:.625rem");
-  addRaw(".pagination-2xl .page-link", "min-width:3.75rem;height:3.75rem;padding:0 1.25rem;font-size:1.5rem");
+  addRaw(".pagination-2xl .page-link", "min-width:64px;height:64px;padding:0 1.25rem;font-size:1.5rem");
   add(
     "page-link",
-    "display:inline-flex;align-items:center;justify-content:center;min-width:2.25rem;height:2.25rem;border:1px solid transparent;border-radius:var(--aksara-control-radius,.625rem);padding:0 .625rem;background:transparent;color:var(--aksara-text-subtle);font-size:.875rem;font-weight:500;text-decoration:none;cursor:pointer;transition:background-color var(--aksara-duration,.18s) var(--aksara-ease,ease),color var(--aksara-duration,.18s) var(--aksara-ease,ease),border-color var(--aksara-duration,.18s) var(--aksara-ease,ease)"
+    "display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;border:1px solid transparent;border-radius:var(--aksara-control-radius,.625rem);padding:0 .625rem;background:transparent;color:var(--aksara-text-subtle);font-size:.875rem;font-weight:500;text-decoration:none;cursor:pointer;transition:background-color var(--aksara-duration,.18s) var(--aksara-ease,ease),color var(--aksara-duration,.18s) var(--aksara-ease,ease),border-color var(--aksara-duration,.18s) var(--aksara-ease,ease)"
   );
   addRaw(".page-link:hover", "background:var(--aksara-bg-subtle);color:var(--aksara-text-body)");
   addRaw(
@@ -1434,7 +1443,7 @@ export function addComponents(): void {
   addRaw(".input-group:has(.is-invalid)", "border-color:rgb(var(--aksara-danger)/.7)");
   addRaw(
     ".input-group:has(.is-invalid):focus-within",
-    "border-color:rgb(var(--aksara-danger));box-shadow:0 0 0 var(--aksara-ring-width,3px) rgb(var(--aksara-danger)/.18)"
+    "border-color:rgb(var(--aksara-danger));box-shadow:inset 0 0 0 var(--aksara-ring-width,2px) rgb(var(--aksara-danger)/.3)"
   );
   addRaw(".input-group:has(.is-valid)", "border-color:rgb(var(--aksara-success)/.7)");
   addRaw(
@@ -1490,6 +1499,12 @@ export function addComponents(): void {
       `.input-group-${size}>.form-control,.input-group-${size}>.form-select,.input-group-${size}>.input-group-text,.input-group-${size}>.btn`,
       `font-size:${font};padding-inline:${padX}`
     );
+    // Fields and addons take no vertical padding, so the group keeps its size height
+    // (a regular-size field's padding would otherwise stretch a 31px group to ~38px).
+    addRaw(
+      `.input-group-${size}>.form-control,.input-group-${size}>.form-select,.input-group-${size}>.input-group-text`,
+      "padding-block:0"
+    );
     addRaw(`.input-group-${size}>.btn`, `border-radius:calc(${radius} - 3px)`);
     addRaw(`.input-group-${size}>.btn.btn-icon`, `min-inline-size:${height - 6}px;padding-inline:0`);
   }
@@ -1498,11 +1513,11 @@ export function addComponents(): void {
   add("is-invalid", "border-color:rgb(var(--aksara-danger)/.7)");
   addRaw(
     ".is-valid:focus,.form-control.is-valid:focus,.form-select.is-valid:focus",
-    "border-color:rgb(var(--aksara-success));box-shadow:0 0 0 var(--aksara-ring-width,3px) rgb(var(--aksara-success)/.18)"
+    "border-color:rgb(var(--aksara-success));box-shadow:inset 0 0 0 var(--aksara-ring-width,2px) rgb(var(--aksara-success)/.3)"
   );
   addRaw(
     ".is-invalid:focus,.form-control.is-invalid:focus,.form-select.is-invalid:focus",
-    "border-color:rgb(var(--aksara-danger));box-shadow:0 0 0 var(--aksara-ring-width,3px) rgb(var(--aksara-danger)/.18)"
+    "border-color:rgb(var(--aksara-danger));box-shadow:inset 0 0 0 var(--aksara-ring-width,2px) rgb(var(--aksara-danger)/.3)"
   );
   add(
     "form-control-xs",
@@ -1959,11 +1974,11 @@ export function addSelectEnhancer(): void {
   addRaw(".ts-wrapper.is-valid .ts-control", "border-color:rgb(var(--aksara-success)/.7)");
   addRaw(
     ".ts-wrapper.is-invalid.focus .ts-control,.ts-wrapper.invalid.focus .ts-control",
-    "border-color:rgb(var(--aksara-danger));box-shadow:0 0 0 var(--aksara-ring-width,3px) rgb(var(--aksara-danger)/.18)"
+    "border-color:rgb(var(--aksara-danger));box-shadow:inset 0 0 0 var(--aksara-ring-width,2px) rgb(var(--aksara-danger)/.3)"
   );
   addRaw(
     ".ts-wrapper.is-valid.focus .ts-control",
-    "border-color:rgb(var(--aksara-success));box-shadow:0 0 0 var(--aksara-ring-width,3px) rgb(var(--aksara-success)/.18)"
+    "border-color:rgb(var(--aksara-success));box-shadow:inset 0 0 0 var(--aksara-ring-width,2px) rgb(var(--aksara-success)/.3)"
   );
   for (const [size, height, padY, padX, font] of [
     ["xs", 26, ".0625rem", ".375rem", ".75rem"],
@@ -2302,7 +2317,7 @@ export function addAppComponents(): void {
   addRaw(".user-item-link:hover .user-item-name", "text-decoration:underline;text-underline-offset:2px");
   addRaw(
     ".user-item-link:focus-visible",
-    "outline:var(--aksara-ring-width,3px) solid var(--aksara-ring);outline-offset:2px;border-radius:var(--aksara-radius-sm)"
+    "outline:0;box-shadow:var(--aksara-ring);border-radius:var(--aksara-radius-sm)"
   );
 
   // ── Quote card ─────────────────────────────────────────────────────────────
@@ -2394,10 +2409,7 @@ export function addAppComponents(): void {
     "display:flex;align-items:center;gap:.75rem;width:100%;padding:.625rem .75rem;border:0;border-radius:var(--aksara-radius-md,.75rem);background:transparent;color:var(--aksara-text-body);text-align:start;cursor:pointer;transition:background .15s ease"
   );
   addRaw(".picker-option:hover", "background:var(--aksara-bg-subtle)");
-  addRaw(
-    ".picker-option:focus-visible",
-    "outline:var(--aksara-ring-width,3px) solid var(--aksara-ring);outline-offset:-1px"
-  );
+  addRaw(".picker-option:focus-visible", "outline:0;box-shadow:var(--aksara-ring)");
   addRaw(".picker-option:disabled,.picker-option[aria-disabled='true']", "opacity:.5;pointer-events:none");
   add(
     "picker-option-icon",
@@ -2465,7 +2477,7 @@ export function addAppComponents(): void {
   addRaw(".media-modal-btn:hover", "background:rgb(255 255 255/.2)");
   addRaw(
     ".media-modal-btn:focus-visible,.media-modal-zoom>button:focus-visible",
-    "outline:2px solid #f7f6f4;outline-offset:2px"
+    "outline:2px solid #f7f6f4;outline-offset:-2px"
   );
   addRaw(".media-modal-btn:disabled", "opacity:0;pointer-events:none");
   add("media-modal-close", "inset-block-start:1rem;inset-inline-start:1rem");

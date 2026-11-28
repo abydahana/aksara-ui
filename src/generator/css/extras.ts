@@ -238,10 +238,7 @@ function addSteps(): void {
     ".step-link:hover .step-title",
     "color:var(--aksara-text-body);text-decoration:underline;text-underline-offset:2px"
   );
-  addRaw(
-    ".step-link:focus-visible",
-    "outline:var(--aksara-ring-width,3px) solid var(--aksara-ring);outline-offset:2px"
-  );
+  addRaw(".step-link:focus-visible", "outline:0;box-shadow:var(--aksara-ring);border-radius:var(--aksara-radius-sm)");
   addRaw(".steps-vertical .step-link", "flex-direction:row;align-items:flex-start;gap:.875rem");
   // Wizard "Next" buttons: `.steps-continue` text until the last step, then `.steps-finish`.
   add("steps-continue", "");
@@ -345,7 +342,7 @@ function addSegmented(): void {
   );
   addRaw(
     ".segmented>input:focus-visible+label,.segmented-item:focus-visible",
-    "outline:var(--aksara-ring-width,3px) solid var(--aksara-ring);outline-offset:-1px"
+    "outline:0;box-shadow:var(--aksara-ring)"
   );
   addRaw(".segmented>input:disabled+label,.segmented-item:disabled", "opacity:.45;pointer-events:none");
   add("segmented-sm", "padding:.125rem");
@@ -431,7 +428,7 @@ function addRating(): void {
   addRaw(".rating:not(.rating-readonly)>label:active", "transform:scale(.88)");
   addRaw(
     ".rating>input:focus-visible+label",
-    "outline:2px solid var(--aksara-ring);outline-offset:2px;border-radius:2px"
+    "outline:0;box-shadow:var(--aksara-ring);border-radius:var(--aksara-radius-xs)"
   );
   add("rating-readonly", "pointer-events:none");
   addRaw(".rating-readonly>label,.rating-display>.rating-star", "cursor:default");

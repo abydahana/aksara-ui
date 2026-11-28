@@ -749,11 +749,49 @@ assert(
   ruleHas(".btn-info", "color:var(--aksara-info-foreground,rgb(255 255 255))"),
   "Info button foreground should stay light"
 );
-assert(ruleHas(".btn-sm", "min-height:1.75rem"), "Small buttons should be compact enough for dense tables");
+assert(ruleHas(".btn-sm", "min-height:31px"), "Small buttons should match small form controls (31px)");
 assert(
-  css.includes(".btn-sm.btn-icon") && css.includes("inline-size:1.75rem"),
-  "Small icon buttons should stay compact"
+  ruleHas(".input-group-sm>.form-control", "padding-block:0"),
+  "Fields inside a sized input group must not stretch it past the size height"
 );
+// Focus rings are drawn inside the element, so an overflow:hidden container never clips them.
+// (The `focus:ring` utility is an explicit opt-in to an outer ring and is not a component style.)
+{
+  const outerFocusRings = Array.from(css.matchAll(/([^{}]*:focus(?:-visible|-within)?[^{]*)\{([^}]*)\}/g))
+    .filter(([, selector]) => !selector.includes("focus\\:"))
+    .filter(([, , body]) => /box-shadow:\s*0 0 0|outline-offset:\s*[1-9]/.test(body))
+    .map(([, selector]) => selector.trim());
+  assert(
+    outerFocusRings.length === 0,
+    `Focus rings must be inset; outer rings found on: ${outerFocusRings.join(", ")}`
+  );
+  assert(/--aksara-ring:\s*inset /.test(css), "The --aksara-ring token must be an inset shadow");
+}
+for (const [size, px] of [
+  ["xs", 26],
+  ["sm", 31],
+  ["lg", 48],
+  ["xl", 56],
+  ["2xl", 64]
+] as const) {
+  assert(
+    ruleHas(`.pagination-${size} .page-link`, `height:${px}px`),
+    `.pagination-${size} page links must match the ${size} control height (${px}px)`
+  );
+}
+for (const [size, px] of [
+  ["xs", 26],
+  ["sm", 31],
+  ["lg", 48],
+  ["xl", 56],
+  ["2xl", 64]
+] as const) {
+  assert(
+    ruleHas(`.btn-${size}`, `min-height:${px}px`) && ruleHas(`.form-control-${size}`, `min-height:${px}px`),
+    `.btn-${size} and .form-control-${size} must share one height (${px}px)`
+  );
+}
+assert(css.includes(".btn-sm.btn-icon") && css.includes("inline-size:31px"), "Small icon buttons should stay compact");
 assert(ruleHas("form", "margin:0"), "Forms should not add default block margin");
 assert(
   ruleHas(".badge-warning", "color:var(--aksara-warning-foreground,rgb(28 26 24))"),
@@ -788,11 +826,11 @@ assert(
   "Button group active button should rise above collapsed borders"
 );
 assert(
-  css.includes(".btn-group-sm>.btn") && css.includes("min-height:1.75rem") && css.includes("font-size:.8125rem"),
+  css.includes(".btn-group-sm>.btn") && css.includes("min-height:31px") && css.includes("font-size:.8125rem"),
   "Button group small modifier should make child buttons small"
 );
 assert(
-  css.includes(".btn-group-lg>.btn") && css.includes("min-height:2.875rem") && css.includes("font-size:1.0625rem"),
+  css.includes(".btn-group-lg>.btn") && css.includes("min-height:48px") && css.includes("font-size:1.0625rem"),
   "Button group large modifier should make child buttons large"
 );
 assert(
