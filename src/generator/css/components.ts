@@ -509,9 +509,10 @@ export function addComponents(): void {
     ".dropdown-menu-sm .dropdown-item i,.dropdown-menu-sm .dropdown-item .mdi,.btn-sm~.dropdown-menu .dropdown-item i",
     "font-size:.95rem"
   );
+  // Dimmed, not blurred: a modal can be dragged aside to look at the page behind it
   add(
     "modal",
-    "position:fixed;inset:0;z-index:1050;display:none;align-items:center;justify-content:center;overflow:hidden;background:var(--aksara-overlay-bg);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)"
+    "position:fixed;inset:0;z-index:1050;display:none;align-items:center;justify-content:center;overflow:hidden;background:var(--aksara-overlay-bg)"
   );
   add("modal-open", "display:flex;animation:aksara-fade .2s ease");
   addRaw(".modal-open .modal-dialog", "animation:aksara-rise .26s var(--aksara-ease,ease)");
@@ -1938,7 +1939,12 @@ export function addSelectEnhancer(): void {
   );
   addRaw(".ts-control>input::placeholder", "color:var(--aksara-text-body-tertiary);opacity:1");
   addRaw(".ts-wrapper.single.input-active .ts-control", "cursor:text");
-  addRaw(".ts-wrapper.single .ts-control>.item", "overflow:hidden;text-overflow:ellipsis;white-space:nowrap");
+  // A flex item keeps its text width unless allowed to shrink: without max-width/min-width a long
+  // label runs under the chevron instead of ending in an ellipsis
+  addRaw(
+    ".ts-wrapper.single .ts-control>.item",
+    "max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+  );
   addRaw(".ts-wrapper.input-hidden .ts-control>input", "position:absolute;left:-10000px;opacity:0");
   // Multiple: selected values render as soft chips.
   addRaw(".ts-wrapper.multi.has-items .ts-control", "padding-inline-start:.375rem");
@@ -2183,8 +2189,10 @@ export function addSheets(): void {
   add("user-pill-dots", "flex-shrink:0;color:var(--aksara-text-body-tertiary);font-size:1.25rem;line-height:1");
   add(
     "user-pill-menu",
-    "position:absolute;inset-inline:0;inset-block-end:calc(100% + .5rem);z-index:1000;padding:.375rem;background:var(--aksara-surface-raised);border:1px solid var(--aksara-border-subtle);border-radius:var(--aksara-radius-md);box-shadow:var(--aksara-shadow-lg)"
+    "position:absolute;inset-inline:0;inset-block-end:calc(100% + .5rem);z-index:1000;padding:.375rem;background:var(--aksara-surface-raised);border:1px solid var(--aksara-border-subtle);border-radius:var(--aksara-radius-md);box-shadow:var(--aksara-shadow-lg);font-size:.875rem"
   );
+  // The menu sits in a narrow sidebar, so its items are tighter than a regular dropdown's
+  addRaw(".user-pill-menu .dropdown-item", "padding:.375rem .5rem;gap:.5rem");
 }
 
 /** Max-width query just below a min-width breakpoint (`48rem` -> `47.99875rem`). */

@@ -1,6 +1,6 @@
 # Modal Dialogs
 
-Modals are dialogs layered over the page with a blurred backdrop. They trap keyboard focus, close on Escape or a backdrop click, lock page scrolling, and can be dragged by their header. Open one with `data-modal="#id"` and close it with `data-modal-close`.
+Modals are dialogs layered over the page with a dimmed backdrop (not blurred, so a dragged dialog uncovers a readable page). They trap keyboard focus, close on Escape or a backdrop click, lock page scrolling, and can be dragged by their header. Open one with `data-modal="#id"` and close it with `data-modal-close`.
 
 ---
 
@@ -83,7 +83,7 @@ Modal({
       <tr><th>Class</th><th>Role</th></tr>
     </thead>
     <tbody>
-      <tr><td class="text-nowrap"><code>modal</code></td><td>Fixed full-screen wrapper with the blurred backdrop. Hidden until the runtime adds <code>.modal-open</code>.</td></tr>
+      <tr><td class="text-nowrap"><code>modal</code></td><td>Fixed full-screen wrapper with the dimmed backdrop. Hidden until the runtime adds <code>.modal-open</code>.</td></tr>
       <tr><td class="text-nowrap"><code>modal-dialog</code></td><td>The panel: raised surface, large radius, shadow. A three-row grid for header, body and footer.</td></tr>
       <tr><td class="text-nowrap"><code>modal-content</code></td><td>Optional inner wrapper (used by the <code>Modal</code> string component). The dialog switches to a column layout around it.</td></tr>
       <tr><td class="text-nowrap"><code>modal-header</code></td><td>Title row and drag handle.</td></tr>
