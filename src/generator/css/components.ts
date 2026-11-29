@@ -1915,7 +1915,8 @@ export function addSelectEnhancer(): void {
     ".ts-hidden-accessible",
     "border:0!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;overflow:hidden!important;padding:0!important;position:absolute!important;width:1px!important;white-space:nowrap!important"
   );
-  add("ts-wrapper", "position:relative;display:block;width:100%");
+  // min-width:0 so a long selected label (nowrap) cannot widen a grid or flex parent past its width
+  add("ts-wrapper", "position:relative;display:block;width:100%;min-width:0");
   add("form-select-native", "");
   addRaw(
     'select.form-select[multiple],select.form-select[size]:not([size="1"])',

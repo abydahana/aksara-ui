@@ -80,7 +80,8 @@ export function Tabs(props: TabsProps): string {
     .join("\n");
 
   const baseAttrs = toAttributes(attributes);
-  const trackClass = classNames("tab-content", swipeable && "tabs-slider-track", "mt-3");
+  // No top margin: each .tab-panel already pads 1rem above and below
+  const trackClass = classNames("tab-content", swipeable && "tabs-slider-track");
   const tablistClass = classNames(
     "tabs",
     variant === "segmented" && "tabs-segmented",

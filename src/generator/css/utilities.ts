@@ -342,7 +342,8 @@ export function addTypography(): void {
     "text-4xl": "font-size:2.25rem",
     "text-5xl": "font-size:3rem",
     "text-6xl": "font-size:3.75rem",
-    underline: "text-decoration-line:underline",
+    // !important so `underline` / `hover:underline` beats `text-decoration:none` from more specific selectors
+    underline: "text-decoration-line:underline!important",
     overline: "text-decoration-line:overline",
     "line-through": "text-decoration-line:line-through",
     "no-underline": "text-decoration-line:none",
