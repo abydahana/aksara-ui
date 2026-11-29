@@ -1,4 +1,4 @@
-import { classNames, escapeHtml, iconClasses, toAttributes } from "../utils";
+import { classNames, escapeHtml, iconClasses, normalizeSize, toAttributes, type ComponentSize } from "../utils";
 import type { ButtonStyle } from "./copy-button";
 
 export interface SegmentedOption {
@@ -19,7 +19,7 @@ export interface SegmentedProps {
    */
   name?: string;
   id?: string;
-  size?: "sm" | "md" | "lg";
+  size?: ComponentSize;
   /** Stretch to full width with equal segments. */
   block?: boolean;
   label?: string;
@@ -34,8 +34,14 @@ function segmentContent(option: SegmentedOption): string {
 
 /** iOS-style segmented control for switching a value or view. */
 export function Segmented(props: SegmentedProps): string {
-  const { options, value, name, id, size = "md", block = false, label, className = "", attributes } = props;
-  const classes = classNames("segmented", size !== "md" && `segmented-${size}`, block && "segmented-block", className);
+  const { options, value, name, id, size, block = false, label, className = "", attributes } = props;
+  const resolvedSize = size ? normalizeSize(size) : undefined;
+  const classes = classNames(
+    "segmented",
+    resolvedSize && resolvedSize !== "md" && `segmented-${resolvedSize}`,
+    block && "segmented-block",
+    className
+  );
   const selected = value ?? options[0]?.value;
   if (name) {
     const base = id ?? `${name}-seg`;

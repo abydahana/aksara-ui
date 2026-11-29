@@ -326,13 +326,13 @@ function addIndicator(): void {
 function addSegmented(): void {
   add(
     "segmented",
-    "position:relative;display:inline-flex;align-items:stretch;gap:.125rem;padding:.1875rem;border-radius:calc(var(--aksara-control-radius,.625rem) + .125rem);background:var(--aksara-bg-subtle);border:1px solid var(--aksara-border-subtle);max-width:100%;overflow-x:auto;scrollbar-width:none"
+    "position:relative;box-sizing:border-box;display:inline-flex;align-items:stretch;gap:.125rem;height:42px;min-height:42px;padding:.1875rem;border-radius:calc(var(--aksara-control-radius,.625rem) + .125rem);background:var(--aksara-bg-subtle);border:1px solid var(--aksara-border-subtle);max-width:100%;overflow-x:auto;scrollbar-width:none"
   );
   add("segmented-block", "display:flex;width:100%");
   addRaw(".segmented-block>label,.segmented-block>.segmented-item", "flex:1 1 0");
   addRaw(".segmented>input", "position:absolute;opacity:0;width:1px;height:1px;pointer-events:none");
   const item =
-    "display:inline-flex;align-items:center;justify-content:center;gap:.375rem;min-height:2.125rem;padding:.25rem .875rem;border:0;border-radius:var(--aksara-control-radius,.625rem);background:transparent;color:var(--aksara-text-subtle);font-size:.875rem;font-weight:550;white-space:nowrap;cursor:pointer;user-select:none;transition:background .15s ease,color .15s ease";
+    "display:inline-flex;align-items:center;justify-content:center;gap:.375rem;height:100%;min-height:0;padding:0 .875rem;border:0;border-radius:var(--aksara-control-radius,.625rem);background:transparent;color:var(--aksara-text-subtle);font-size:.875rem;font-weight:550;line-height:1.25;white-space:nowrap;cursor:pointer;user-select:none;transition:background .15s ease,color .15s ease";
   addRaw(".segmented>label,.segmented-item", item);
   add("segmented-item", "");
   addRaw(".segmented>label:hover,.segmented-item:hover", "color:var(--aksara-text-body)");
@@ -345,16 +345,15 @@ function addSegmented(): void {
     "outline:0;box-shadow:var(--aksara-ring)"
   );
   addRaw(".segmented>input:disabled+label,.segmented-item:disabled", "opacity:.45;pointer-events:none");
-  add("segmented-sm", "padding:.125rem");
-  addRaw(
-    ".segmented-sm>label,.segmented-sm>.segmented-item",
-    "min-height:1.75rem;padding:.125rem .625rem;font-size:.8125rem"
-  );
-  add("segmented-lg", "");
-  addRaw(
-    ".segmented-lg>label,.segmented-lg>.segmented-item",
-    "min-height:2.5rem;padding:.375rem 1.125rem;font-size:.9375rem"
-  );
+  add("segmented-xs", "height:26px;min-height:26px;padding:.125rem");
+  addRaw(".segmented-xs>label,.segmented-xs>.segmented-item", "padding:0 .5rem;font-size:.75rem");
+  add("segmented-sm", "height:31px;min-height:31px;padding:.125rem");
+  addRaw(".segmented-sm>label,.segmented-sm>.segmented-item", "padding:0 .625rem;font-size:.8125rem");
+  add("segmented-md", "height:42px;min-height:42px");
+  add("segmented-lg", "height:48px;min-height:48px");
+  addRaw(".segmented-lg>label,.segmented-lg>.segmented-item", "padding:0 1.125rem;font-size:.9375rem");
+  add("segmented-xl", "height:56px;min-height:56px");
+  addRaw(".segmented-xl>label,.segmented-xl>.segmented-item", "padding:0 1.375rem;font-size:1.125rem");
 }
 
 function addToggleAndCopy(): void {

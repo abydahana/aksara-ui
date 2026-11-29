@@ -2053,6 +2053,16 @@ export function addSelectEnhancer(): void {
   );
   addRaw(".ts-dropdown.plugin-checkbox_options .option", "display:flex;align-items:center;gap:.625rem");
   addRaw(".ts-dropdown.plugin-checkbox_options .option input", "margin:0");
+  addRaw(".ts-wrapper:not(.dropdown-active) .ts-dropdown", "display:none!important");
+  addRaw(".ts-wrapper.has-items .items-placeholder", "display:none!important");
+  addRaw(
+    ".ts-wrapper.dropdown-active:is(.dropdown-up,.dropup) .ts-dropdown,.ts-wrapper.dropdown-active .ts-dropdown.dropup",
+    "display:flex;flex-direction:column"
+  );
+  addRaw(
+    ":is(.ts-wrapper.dropdown-up .ts-dropdown,.ts-dropdown.dropup) .dropdown-input-wrap",
+    "order:2;margin:.375rem -.375rem -.375rem;border-block-end:0;border-block-start:1px solid var(--aksara-border-subtle)"
+  );
   // Inside an input group the control loses its own rounding on the joined sides.
   addRaw(".input-group>.ts-wrapper", "flex:1 1 auto;width:1%;min-width:0");
   addRaw(
@@ -2067,10 +2077,10 @@ export function addSheets(): void {
   const slide = "cubic-bezier(.2,.8,.2,1)";
   add(
     "sheet",
-    "position:fixed;inset:0;z-index:1055;display:none;overflow:hidden;background:transparent;transition:background-color .3s ease"
+    "position:fixed;inset:0;z-index:1055;display:none;overflow:hidden;pointer-events:none;background:transparent;transition:background-color .3s ease"
   );
   add("sheet-open", "display:block");
-  add("sheet-visible", "background:var(--aksara-overlay-bg)");
+  add("sheet-visible", "pointer-events:auto;background:var(--aksara-overlay-bg)");
   add("sheet-stacked", "");
   addRaw(
     ".sheet-static .sheet-panel.is-open:not(.is-behind)",
@@ -2101,11 +2111,11 @@ export function addSheets(): void {
   );
   add(
     "sheet-title",
-    "flex:1 1 auto;min-width:0;margin:0;font-size:1.0625rem;font-weight:650;letter-spacing:-.01em;line-height:1.3"
+    "flex:1 1 auto;min-width:0;margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:1.0625rem;font-weight:650;letter-spacing:-.01em;line-height:1.3"
   );
   add(
     "sheet-subtitle",
-    "display:block;margin-block-start:.125rem;color:var(--aksara-text-subtle);font-size:.8125rem;font-weight:400;letter-spacing:0"
+    "display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-block-start:.125rem;color:var(--aksara-text-subtle);font-size:.8125rem;font-weight:400;letter-spacing:0"
   );
   add(
     "sheet-back",

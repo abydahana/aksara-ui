@@ -1,4 +1,4 @@
-import { classNames, escapeHtml, pickTag, toAttributes, normalizeSize } from "../utils";
+import { classNames, escapeHtml, iconClasses, pickTag, toAttributes, normalizeSize } from "../utils";
 
 export interface ModalProps {
   id: string;
@@ -67,6 +67,8 @@ export const modal = Modal;
 
 export interface ModalHeaderProps {
   title?: string;
+  /** Optional leading icon class (e.g. `"mdi-plus"` or `"mdi mdi-plus"`). */
+  icon?: string;
   /** `id` for the title, so the modal can point `aria-labelledby` at it. */
   titleId?: string;
   /** Heading level for the title. Defaults to `"h5"`. */
@@ -77,11 +79,15 @@ export interface ModalHeaderProps {
 }
 
 export function ModalHeader(props: ModalHeaderProps = {}): string {
-  const { title, titleId, children = "", dismissible = true, className = "" } = props;
+  const { title, icon, titleId, children = "", dismissible = true, className = "" } = props;
   const Tag = pickTag(props.level, ["h2", "h3", "h4", "h5", "h6"] as const, "h5");
 
+  const iconHtml = icon ? `<i class="${escapeHtml(iconClasses(icon))}" aria-hidden="true"></i>` : "";
   const titleAttrs = toAttributes({ id: titleId });
-  const titleHtml = title ? `<${Tag}${titleAttrs} class="modal-title m-0">${escapeHtml(title)}</${Tag}>` : "";
+  const titleHtml =
+    title || iconHtml
+      ? `<${Tag}${titleAttrs} class="${classNames("modal-title m-0", iconHtml && "d-inline-flex align-items-center gap-2")}">${iconHtml}${title ? escapeHtml(title) : ""}</${Tag}>`
+      : "";
   const closeBtn = dismissible
     ? `<button class="modal-close btn-close" type="button" data-modal-close aria-label="Close"></button>`
     : "";
