@@ -6,7 +6,7 @@ A lightweight, modern CSS + TypeScript frontend framework that blends **Bootstra
 
 ::html
 <div class="p-5 bg-subtle border border-subtle rounded-2xl mb-5">
-  <span class="badge bg-body-tertiary text-body mb-3 fw-bold">Aksara UI v1.4.0</span>
+  <span class="badge bg-body-tertiary text-body mb-3 fw-bold">Aksara UI v1.5.5</span>
   <h2 class="text-[32px] font-black leading-[38px] text-body mb-2">Bootstrap Readability + Tailwind Flexibility</h2>
   <p class="text-subtle text-base leading-relaxed mb-4 max-w-[640px]">
     Build stunning, fully accessible interfaces with prebuilt CSS components, highly flexible logical utility classes, a strict variant grammar, and dependency-free TypeScript plugins. Ships as static CSS, with a small on-demand engine for arbitrary and opacity classes.
@@ -193,7 +193,7 @@ Reference the prebuilt minified CSS, the required Material Design Icons styleshe
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Aksara UI App</title>
     <!-- Prebuilt Aksara UI CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@abydahana/aksara-ui@1.4.0/dist/aksara.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@abydahana/aksara-ui@1.5.5/dist/aksara.min.css" />
     <!-- Material Design Icons (required peer dependency) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css" />
   </head>
@@ -204,7 +204,7 @@ Reference the prebuilt minified CSS, the required Material Design Icons styleshe
     </div>
 
     <!-- Aksara UI Vanilla JS Library -->
-    <script src="https://cdn.jsdelivr.net/npm/@abydahana/aksara-ui@1.4.0/dist/aksara.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@abydahana/aksara-ui@1.5.5/dist/aksara.min.js"></script>
   </body>
 </html>
 ```

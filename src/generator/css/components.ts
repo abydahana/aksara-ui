@@ -1,6 +1,8 @@
 /** Component styles (buttons, forms, overlays, ...) and component modifier classes. */
 import { colors } from "../palette";
 import {
+  CONTROL_SIZES,
+  scaleControlLength,
   breakpoints,
   rules,
   add,
@@ -14,79 +16,50 @@ import {
 } from "./core";
 
 export function addComponents(): void {
-  // Button heights per size match the form controls (form-control / form-select / Tom Select):
-  // xs 26, sm 31, md 42, lg 48, xl 56, 2xl 64px, so buttons, inputs and selects line up in a row.
+  const md = CONTROL_SIZES.md;
   add(
     "btn",
-    "position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:42px;border:1px solid transparent;border-radius:var(--aksara-control-radius,.625rem);padding:.5rem .875rem;font:inherit;font-size:.875rem;font-weight:600;line-height:1.25;letter-spacing:-.005em;white-space:nowrap;text-decoration:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color var(--aksara-duration,.18s) var(--aksara-ease,ease),background-color var(--aksara-duration,.18s) var(--aksara-ease,ease),border-color var(--aksara-duration,.18s) var(--aksara-ease,ease),box-shadow var(--aksara-duration,.18s) var(--aksara-ease,ease),transform .12s var(--aksara-ease,ease)"
+    `position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:${md.height};max-height:${md.height};height:${md.height};box-sizing:border-box;border:var(--aksara-control-border-width,1px) solid transparent;border-radius:var(--aksara-control-radius,.625rem);padding:${md.paddingY} ${md.paddingX};font:inherit;font-size:${md.fontSize};line-height:${md.lineHeight};letter-spacing:-.005em;white-space:nowrap;text-decoration:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color var(--aksara-duration,.18s) var(--aksara-ease,ease),background-color var(--aksara-duration,.18s) var(--aksara-ease,ease),border-color var(--aksara-duration,.18s) var(--aksara-ease,ease),box-shadow var(--aksara-duration,.18s) var(--aksara-ease,ease),transform .12s var(--aksara-ease,ease)`
   );
-  add("btn-xs", "min-height:26px;padding:.125rem .375rem;font-size:.75rem");
-  add("btn-sm", "min-height:31px;padding:.25rem .5rem;font-size:.8125rem");
-  add("btn-md", "min-height:42px;padding:.5rem .875rem;font-size:.875rem");
-  add("btn-lg", "min-height:48px;padding:.75rem 1.125rem;font-size:1.0625rem");
-  add("btn-xl", "min-height:56px;padding:.875rem 1.375rem;font-size:1.25rem");
-  add("btn-2xl", "min-height:64px;padding:1rem 1.625rem;font-size:1.5rem");
+  for (const [size, dimensions] of Object.entries(CONTROL_SIZES)) {
+    add(
+      `btn-${size}`,
+      `min-height:${dimensions.height};max-height:unset;height:${dimensions.height};padding:${dimensions.paddingY} ${dimensions.paddingX};font-size:${dimensions.fontSize};line-height:${dimensions.lineHeight}`
+    );
+  }
   add("btn-block", "display:flex;width:100%");
   add(
     "btn-icon",
-    "inline-size:42px;block-size:42px;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0"
+    `inline-size:${md.height};block-size:${md.height};max-height:unset;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0`
   );
-  addRaw(
-    ".btn-xs.btn-icon",
-    "inline-size:26px;block-size:26px;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0"
-  );
-  addRaw(
-    ".btn-sm.btn-icon",
-    "inline-size:31px;block-size:31px;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0"
-  );
-  addRaw(
-    ".btn-md.btn-icon",
-    "inline-size:42px;block-size:42px;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0"
-  );
-  addRaw(
-    ".btn-lg.btn-icon",
-    "inline-size:48px;block-size:48px;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0"
-  );
-  addRaw(
-    ".btn-xl.btn-icon",
-    "inline-size:56px;block-size:56px;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0"
-  );
-  addRaw(
-    ".btn-2xl.btn-icon",
-    "inline-size:64px;block-size:64px;aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0"
-  );
+  for (const [size, dimensions] of Object.entries(CONTROL_SIZES)) {
+    addRaw(
+      `.btn-${size}.btn-icon`,
+      `inline-size:${dimensions.height};block-size:${dimensions.height};aspect-ratio:1/1;flex-shrink:0;min-height:unset;min-width:unset;padding:0`
+    );
+  }
   addRaw(
     ".btn.rounded-circle,button.rounded-circle,a.btn.rounded-circle",
     "aspect-ratio:1/1;flex-shrink:0;min-height:unset;display:inline-flex;align-items:center;justify-content:center"
   );
   addRaw(
     '.btn.rounded-circle:not(.btn-icon):not([class*="w-"]):not([style*="width"])',
-    "inline-size:42px;block-size:42px;padding:0"
+    `inline-size:${md.height};block-size:${md.height};padding:0`
   );
   addRaw(
     '.btn.btn-xs.rounded-circle:not(.btn-icon):not([class*="w-"]):not([style*="width"])',
-    "inline-size:26px;block-size:26px;padding:0"
+    `inline-size:${CONTROL_SIZES.xs.height};block-size:${CONTROL_SIZES.xs.height};padding:0`
   );
   addRaw(
     '.btn.btn-sm.rounded-circle:not(.btn-icon):not([class*="w-"]):not([style*="width"])',
-    "inline-size:31px;block-size:31px;padding:0"
+    `inline-size:${CONTROL_SIZES.sm.height};block-size:${CONTROL_SIZES.sm.height};padding:0`
   );
-  addRaw(
-    '.btn.btn-md.rounded-circle:not(.btn-icon):not([class*="w-"]):not([style*="width"])',
-    "inline-size:42px;block-size:42px;padding:0"
-  );
-  addRaw(
-    '.btn.btn-lg.rounded-circle:not(.btn-icon):not([class*="w-"]):not([style*="width"])',
-    "inline-size:48px;block-size:48px;padding:0"
-  );
-  addRaw(
-    '.btn.btn-xl.rounded-circle:not(.btn-icon):not([class*="w-"]):not([style*="width"])',
-    "inline-size:56px;block-size:56px;padding:0"
-  );
-  addRaw(
-    '.btn.btn-2xl.rounded-circle:not(.btn-icon):not([class*="w-"]):not([style*="width"])',
-    "inline-size:64px;block-size:64px;padding:0"
-  );
+  for (const [size, dimensions] of Object.entries(CONTROL_SIZES)) {
+    addRaw(
+      `.btn.btn-${size}.rounded-circle:not(.btn-icon):not([class*="w-"]):not([style*="width"])`,
+      `inline-size:${dimensions.height};block-size:${dimensions.height};padding:0`
+    );
+  }
   add("btn-ghost", "color:var(--aksara-text-body);background:transparent;border-color:transparent");
   add("btn-subtle", "color:var(--aksara-text-body);background:var(--aksara-bg-subtle);border-color:transparent");
   add("btn-plain", "color:var(--aksara-text-body);background:var(--aksara-surface);border-color:var(--aksara-border)");
@@ -95,12 +68,9 @@ export function addComponents(): void {
     "btn-group-vertical",
     "display:inline-flex;flex-direction:column;align-items:stretch;justify-content:center;vertical-align:middle"
   );
-  add("btn-group-xs", "font-size:.75rem");
-  add("btn-group-sm", "font-size:.8125rem");
-  add("btn-group-md", "font-size:.875rem");
-  add("btn-group-lg", "font-size:1.0625rem");
-  add("btn-group-xl", "font-size:1.25rem");
-  add("btn-group-2xl", "font-size:1.5rem");
+  for (const [size, dimensions] of Object.entries(CONTROL_SIZES)) {
+    add(`btn-group-${size}`, `font-size:${dimensions.fontSize}`);
+  }
   add("btn-toolbar", "display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.5rem");
   addRaw(".btn-group>.btn,.btn-group-vertical>.btn", "position:relative;flex:1 1 auto;border-radius:0");
   addRaw(".btn-group>.btn+.btn,.btn-group>.btn-check+.btn:not(:nth-child(2))", "margin-inline-start:-1px");
@@ -130,54 +100,15 @@ export function addComponents(): void {
     ".btn-group-vertical>.btn:last-child",
     "border-end-start-radius:var(--aksara-radius-sm);border-end-end-radius:var(--aksara-radius-sm)"
   );
-  addRaw(
-    ".btn-group-xs>.btn,.btn-group-xs>.btn-group>.btn,.btn-group-xs>.btn-group-vertical>.btn",
-    "min-height:26px;padding:.125rem .375rem;font-size:.75rem"
-  );
-  addRaw(
-    ".btn-group-xs>.btn-icon,.btn-group-xs>.btn.btn-icon,.btn-group-xs>.btn-group>.btn-icon,.btn-group-xs>.btn-group>.btn.btn-icon,.btn-group-xs>.btn-group-vertical>.btn-icon,.btn-group-xs>.btn-group-vertical>.btn.btn-icon",
-    "inline-size:26px;block-size:26px"
-  );
-  addRaw(
-    ".btn-group-sm>.btn,.btn-group-sm>.btn-group>.btn,.btn-group-sm>.btn-group-vertical>.btn",
-    "min-height:31px;padding:.25rem .5rem;font-size:.8125rem"
-  );
-  addRaw(
-    ".btn-group-sm>.btn-icon,.btn-group-sm>.btn.btn-icon,.btn-group-sm>.btn-group>.btn-icon,.btn-group-sm>.btn-group>.btn.btn-icon,.btn-group-sm>.btn-group-vertical>.btn-icon,.btn-group-sm>.btn-group-vertical>.btn.btn-icon",
-    "inline-size:31px;block-size:31px"
-  );
-  addRaw(
-    ".btn-group-md>.btn,.btn-group-md>.btn-group>.btn,.btn-group-md>.btn-group-vertical>.btn",
-    "min-height:42px;padding:.5rem .875rem;font-size:.875rem"
-  );
-  addRaw(
-    ".btn-group-md>.btn-icon,.btn-group-md>.btn.btn-icon,.btn-group-md>.btn-group>.btn-icon,.btn-group-md>.btn-group>.btn.btn-icon,.btn-group-md>.btn-group-vertical>.btn-icon,.btn-group-md>.btn-group-vertical>.btn.btn-icon",
-    "inline-size:42px;block-size:42px"
-  );
-  addRaw(
-    ".btn-group-lg>.btn,.btn-group-lg>.btn-group>.btn,.btn-group-lg>.btn-group-vertical>.btn",
-    "min-height:48px;padding:.75rem 1.125rem;font-size:1.0625rem"
-  );
-  addRaw(
-    ".btn-group-lg>.btn-icon,.btn-group-lg>.btn.btn-icon,.btn-group-lg>.btn-group>.btn-icon,.btn-group-lg>.btn-group>.btn.btn-icon,.btn-group-lg>.btn-group-vertical>.btn-icon,.btn-group-lg>.btn-group-vertical>.btn.btn-icon",
-    "inline-size:48px;block-size:48px"
-  );
-  addRaw(
-    ".btn-group-xl>.btn,.btn-group-xl>.btn-group>.btn,.btn-group-xl>.btn-group-vertical>.btn",
-    "min-height:56px;padding:.875rem 1.375rem;font-size:1.25rem"
-  );
-  addRaw(
-    ".btn-group-xl>.btn-icon,.btn-group-xl>.btn.btn-icon,.btn-group-xl>.btn-group>.btn-icon,.btn-group-xl>.btn-group>.btn.btn-icon,.btn-group-xl>.btn-group-vertical>.btn-icon,.btn-group-xl>.btn-group-vertical>.btn.btn-icon",
-    "inline-size:56px;block-size:56px"
-  );
-  addRaw(
-    ".btn-group-2xl>.btn,.btn-group-2xl>.btn-group>.btn,.btn-group-2xl>.btn-group-vertical>.btn",
-    "min-height:64px;padding:1rem 1.625rem;font-size:1.5rem"
-  );
-  addRaw(
-    ".btn-group-2xl>.btn-icon,.btn-group-2xl>.btn.btn-icon,.btn-group-2xl>.btn-group>.btn-icon,.btn-group-2xl>.btn-group>.btn.btn-icon,.btn-group-2xl>.btn-group-vertical>.btn-icon,.btn-group-2xl>.btn-group-vertical>.btn.btn-icon",
-    "inline-size:64px;block-size:64px"
-  );
+  for (const [size, dimensions] of Object.entries(CONTROL_SIZES)) {
+    const buttonSelector = `.btn-group-${size}>.btn,.btn-group-${size}>.btn-group>.btn,.btn-group-${size}>.btn-group-vertical>.btn`;
+    const iconSelector = `.btn-group-${size}>.btn-icon,.btn-group-${size}>.btn.btn-icon,.btn-group-${size}>.btn-group>.btn-icon,.btn-group-${size}>.btn-group>.btn.btn-icon,.btn-group-${size}>.btn-group-vertical>.btn-icon,.btn-group-${size}>.btn-group-vertical>.btn.btn-icon`;
+    addRaw(
+      buttonSelector,
+      `min-height:${dimensions.height};height:${dimensions.height};padding:${dimensions.paddingY} ${dimensions.paddingX};font-size:${dimensions.fontSize};line-height:${dimensions.lineHeight}`
+    );
+    addRaw(iconSelector, `inline-size:${dimensions.height};block-size:${dimensions.height}`);
+  }
   addRaw(".btn:focus-visible", "outline:0;box-shadow:var(--aksara-ring)");
   addRaw(".btn:active:not(:disabled):not(.disabled)", "transform:scale(.98)");
   addRaw(".btn:disabled,.btn.disabled", "opacity:.5;box-shadow:none;cursor:not-allowed");
@@ -1132,23 +1063,18 @@ export function addComponents(): void {
   addRaw("[dir='rtl'] .breadcrumb-arrow .breadcrumb-item+ .breadcrumb-item::before", "content:'\\2039'");
   addRaw(".breadcrumb a", "color:inherit;text-decoration:none;transition:color .15s ease");
   addRaw(".breadcrumb a:hover", "color:var(--aksara-text-body)");
-  // Page links per size match buttons and form controls (xs 26 … 2xl 64px).
+  // Page links use the same calculated control scale as buttons and form fields.
   add("pagination", "display:flex;gap:.25rem;list-style:none;padding:0;margin:0");
-  add("pagination-xs", "gap:.125rem");
-  addRaw(".pagination-xs .page-link", "min-width:26px;height:26px;padding:0 .375rem;font-size:.75rem");
-  add("pagination-sm", "gap:.2rem");
-  addRaw(".pagination-sm .page-link", "min-width:31px;height:31px;padding:0 .5rem;font-size:.8125rem");
-  add("pagination-md", "gap:.25rem");
-  addRaw(".pagination-md .page-link", "min-width:42px;height:42px;padding:0 .625rem;font-size:.875rem");
-  add("pagination-lg", "gap:.375rem");
-  addRaw(".pagination-lg .page-link", "min-width:48px;height:48px;padding:0 .875rem;font-size:1.0625rem");
-  add("pagination-xl", "gap:.5rem");
-  addRaw(".pagination-xl .page-link", "min-width:56px;height:56px;padding:0 1rem;font-size:1.25rem");
-  add("pagination-2xl", "gap:.625rem");
-  addRaw(".pagination-2xl .page-link", "min-width:64px;height:64px;padding:0 1.25rem;font-size:1.5rem");
+  for (const [size, dimensions] of Object.entries(CONTROL_SIZES)) {
+    add(`pagination-${size}`, "gap:.25rem");
+    addRaw(
+      `.pagination-${size} .page-link`,
+      `min-width:${dimensions.height};height:${dimensions.height};padding-block:0;padding-inline:${dimensions.paddingX};font-size:${dimensions.fontSize};line-height:${dimensions.lineHeight}`
+    );
+  }
   add(
     "page-link",
-    "display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;border:1px solid transparent;border-radius:var(--aksara-control-radius,.625rem);padding:0 .625rem;background:transparent;color:var(--aksara-text-subtle);font-size:.875rem;font-weight:500;text-decoration:none;cursor:pointer;transition:background-color var(--aksara-duration,.18s) var(--aksara-ease,ease),color var(--aksara-duration,.18s) var(--aksara-ease,ease),border-color var(--aksara-duration,.18s) var(--aksara-ease,ease)"
+    `display:inline-flex;align-items:center;justify-content:center;min-width:${CONTROL_SIZES.md.height};height:${CONTROL_SIZES.md.height};border:var(--aksara-control-border-width,1px) solid transparent;border-radius:var(--aksara-control-radius,.625rem);padding:0 ${CONTROL_SIZES.md.paddingX};background:transparent;color:var(--aksara-text-subtle);font-size:${CONTROL_SIZES.md.fontSize};line-height:${CONTROL_SIZES.md.lineHeight};font-weight:500;text-decoration:none;cursor:pointer;transition:background-color var(--aksara-duration,.18s) var(--aksara-ease,ease),color var(--aksara-duration,.18s) var(--aksara-ease,ease),border-color var(--aksara-duration,.18s) var(--aksara-ease,ease)`
   );
   addRaw(".page-link:hover", "background:var(--aksara-bg-subtle);color:var(--aksara-text-body)");
   addRaw(
@@ -1199,38 +1125,29 @@ export function addComponents(): void {
   }
   add(
     "form-control",
-    "display:block;width:100%;padding:.5rem .875rem;font:inherit;font-size:.9375rem;line-height:1.5;color:var(--aksara-text-body);background:var(--aksara-surface);border:1px solid var(--aksara-border);border-radius:var(--aksara-control-radius,.625rem);height:42px;min-height:42px;box-sizing:border-box;transition:border-color var(--aksara-duration,.18s) var(--aksara-ease,ease),box-shadow var(--aksara-duration,.18s) var(--aksara-ease,ease),background-color var(--aksara-duration,.18s) var(--aksara-ease,ease)"
+    `display:block;width:100%;padding:${md.paddingY} ${md.paddingX};font:inherit;font-size:${md.fontSize};line-height:${md.lineHeight};color:var(--aksara-text-body);background:var(--aksara-surface);border:var(--aksara-control-border-width,1px) solid var(--aksara-border);border-radius:var(--aksara-control-radius,.625rem);height:${md.height};min-height:${md.height};box-sizing:border-box;transition:border-color var(--aksara-duration,.18s) var(--aksara-ease,ease),box-shadow var(--aksara-duration,.18s) var(--aksara-ease,ease),background-color var(--aksara-duration,.18s) var(--aksara-ease,ease)`
   );
   add(
     "form-select",
-    "display:block;width:100%;padding:.5rem 2.25rem .5rem .875rem;font:inherit;font-size:.9375rem;line-height:1.5;color:var(--aksara-text-body);background-color:var(--aksara-surface);background-image:url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23a09b94' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e\");background-repeat:no-repeat;background-position:right .75rem center;background-size:16px 12px;border:1px solid var(--aksara-border);border-radius:var(--aksara-control-radius,.625rem);height:42px;min-height:42px;box-sizing:border-box;-webkit-appearance:none;-moz-appearance:none;appearance:none;transition:border-color var(--aksara-duration,.18s) var(--aksara-ease,ease),box-shadow var(--aksara-duration,.18s) var(--aksara-ease,ease)"
+    `display:block;width:100%;padding:${md.paddingY} calc(${md.paddingX} + ${md.fontSize} + ${md.paddingX}) ${md.paddingY} ${md.paddingX};font:inherit;font-size:${md.fontSize};line-height:${md.lineHeight};color:var(--aksara-text-body);background-color:var(--aksara-surface);background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23a09b94' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6%3e%3c/svg%3e");background-repeat:no-repeat;background-position:right ${md.paddingX} center;background-size:${md.fontSize} ${scaleControlLength(md.fontSize, 0.75)};border:var(--aksara-control-border-width,1px) solid var(--aksara-border);border-radius:var(--aksara-control-radius,.625rem);height:${md.height};min-height:${md.height};box-sizing:border-box;-webkit-appearance:none;-moz-appearance:none;appearance:none;transition:border-color var(--aksara-duration,.18s) var(--aksara-ease,ease),box-shadow var(--aksara-duration,.18s) var(--aksara-ease,ease)`
   );
   // Textareas grow vertically only: a horizontal drag would break the layout. The selector
   // outranks the `resize` / `resize-x` utilities; `resize-none` still turns resizing off.
   // Never smaller than one row: one line plus the control's padding and border.
-  addRaw(
-    "textarea.form-control",
-    "height:auto;min-height:calc(1.5em + 1rem + 2px);min-height:max(42px,calc(1lh + 1rem + 2px));resize:vertical"
-  );
+  addRaw("textarea.form-control", `height:auto;min-height:${CONTROL_SIZES.md.height};resize:vertical`);
   // Small / large controls: one row at their own height.
   // Per size: never shorter than the matching input, and always tall enough for one full line
   // (line + vertical padding + border), so a one-row textarea lines up with an input.
-  for (const [size, height, paddingY] of [
-    ["xs", 26, ".1875rem"],
-    ["sm", 31, ".25rem"],
-    ["md", 42, ".5rem"],
-    ["lg", 48, ".75rem"],
-    ["xl", 56, ".875rem"],
-    ["2xl", 64, "1rem"]
-  ] as const) {
+  for (const [size, dimensions] of Object.entries(CONTROL_SIZES)) {
     addRaw(
       `textarea.form-control.form-control-${size}`,
-      // Vertical padding shrinks just enough for one line to fit the input height (lg and up
-      // would otherwise be a few px taller than their input); the minimum is that height.
-      `padding-block:min(${paddingY},max(0px,calc((${height}px - 1lh - 2px) / 2)));min-height:${height}px`
+      `padding-block:${dimensions.paddingY};min-height:${dimensions.height}`
     );
   }
-  addRaw("textarea.form-control:not([class*='form-control-'])", "min-height:42px");
+  addRaw(
+    "textarea.form-control:not(:is(.form-control-xs,.form-control-sm,.form-control-md,.form-control-lg,.form-control-xl,.form-control-2xl))",
+    `min-height:${CONTROL_SIZES.md.height}`
+  );
   addRaw("textarea.form-control.resize-none,textarea.resize-none", "resize:none");
   addRaw(".form-control::placeholder,.form-select::placeholder", "color:var(--aksara-text-body-tertiary);opacity:1");
   addRaw(
@@ -1331,7 +1248,7 @@ export function addComponents(): void {
   addRaw(".form-dropzone-files:empty", "display:none");
   add(
     "form-control-plaintext",
-    "display:block;width:100%;min-height:42px;padding:.5rem 0;margin:0;border:solid transparent;border-width:1px 0;background:transparent;color:var(--aksara-text-body);font-size:.9375rem;line-height:1.5;outline:0"
+    `display:block;width:100%;min-height:${CONTROL_SIZES.md.height};padding:${CONTROL_SIZES.md.paddingY} 0;margin:0;border:solid transparent;border-width:var(--aksara-control-border-width,1px) 0;background:transparent;color:var(--aksara-text-body);font-size:${CONTROL_SIZES.md.fontSize};line-height:${CONTROL_SIZES.md.lineHeight};outline:0`
   );
   add("form-control-color", "inline-size:3.25rem;padding:.3125rem;cursor:pointer");
   addRaw(".form-control-color::-webkit-color-swatch-wrapper", "padding:0");
@@ -1365,20 +1282,14 @@ export function addComponents(): void {
   addRaw(".form-icon:focus-within>.form-icon-start", "color:rgb(var(--aksara-primary))");
   addRaw(".input-group>.form-icon", "flex:1 1 auto;width:1%;min-width:0");
   // Horizontal forms: the label is as tall as a control and centers its text, so it lines
-  // up with inputs, selects, plaintext and check/radio/switch rows (all 42px), and with the
+  // up with inputs, selects, plaintext and check/radio/switch rows, and with the
   // first line of a textarea.
   add(
     "col-form-label",
-    "display:flex;align-self:flex-start;align-items:center;min-height:42px;margin-block-end:0;padding-block:0;color:var(--aksara-text-body);font-size:.875rem;font-weight:600;line-height:1.35"
+    `display:flex;align-self:flex-start;align-items:center;min-height:${CONTROL_SIZES.md.height};margin-block-end:0;padding-block:0;color:var(--aksara-text-body);font-size:${CONTROL_SIZES.md.fontSize};font-weight:600;line-height:${CONTROL_SIZES.md.lineHeight}`
   );
-  for (const [size, height] of [
-    ["xs", 26],
-    ["sm", 31],
-    ["lg", 48],
-    ["xl", 56],
-    ["2xl", 64]
-  ] as const) {
-    add(`col-form-label-${size}`, `min-height:${height}px`);
+  for (const [size, dimensions] of Object.entries(CONTROL_SIZES)) {
+    add(`col-form-label-${size}`, `min-height:${dimensions.height}`);
   }
   addRaw(".form-label.required::after,.col-form-label.required::after", 'content:" *";color:rgb(var(--aksara-danger))');
   add("form-label-hint", "margin-inline-start:.25rem;color:var(--aksara-text-body-tertiary);font-weight:400");
@@ -1437,7 +1348,7 @@ export function addComponents(): void {
   // Buttons sit inset inside the field and always match its height.
   add(
     "input-group",
-    "position:relative;display:flex;align-items:stretch;width:100%;min-height:42px;border:1px solid var(--aksara-border);border-radius:var(--aksara-control-radius,.625rem);background:var(--aksara-surface);transition:border-color var(--aksara-duration,.18s) var(--aksara-ease,ease),box-shadow var(--aksara-duration,.18s) var(--aksara-ease,ease)"
+    `position:relative;display:flex;align-items:stretch;width:100%;min-height:${CONTROL_SIZES.md.height};border:var(--aksara-control-border-width,1px) solid var(--aksara-border);border-radius:var(--aksara-control-radius,.625rem);background:var(--aksara-surface);transition:border-color var(--aksara-duration,.18s) var(--aksara-ease,ease),box-shadow var(--aksara-duration,.18s) var(--aksara-ease,ease)`
   );
   addRaw(".input-group:hover:not(:focus-within)", "border-color:var(--aksara-border-strong)");
   addRaw(".input-group:focus-within", "border-color:rgb(var(--aksara-primary)/.7);box-shadow:var(--aksara-ring)");
@@ -1488,17 +1399,17 @@ export function addComponents(): void {
   );
   addRaw(".input-group>.btn:focus-visible", "z-index:2");
   // Sizes: the group sets the height; members fill it.
-  for (const [size, height, font, padX, radius] of [
-    ["xs", 26, ".75rem", ".375rem", "var(--aksara-radius-sm)"],
-    ["sm", 31, ".875rem", ".5rem", "var(--aksara-radius-sm)"],
-    ["lg", 48, "1.0625rem", "1rem", "var(--aksara-radius-md,.75rem)"],
-    ["xl", 56, "1.25rem", "1.125rem", "var(--aksara-radius-md,.75rem)"],
-    ["2xl", 64, "1.5rem", "1.25rem", "var(--aksara-radius-lg,1rem)"]
-  ] as const) {
-    add(`input-group-${size}`, `min-height:${height}px;border-radius:${radius}`);
+  for (const [size, dimensions] of Object.entries(CONTROL_SIZES)) {
+    const radius =
+      size === "xs" || size === "sm"
+        ? "var(--aksara-radius-sm)"
+        : size === "2xl"
+          ? "var(--aksara-radius-lg,1rem)"
+          : "var(--aksara-radius-md,.75rem)";
+    add(`input-group-${size}`, `min-height:${dimensions.height};border-radius:${radius}`);
     addRaw(
       `.input-group-${size}>.form-control,.input-group-${size}>.form-select,.input-group-${size}>.input-group-text,.input-group-${size}>.btn`,
-      `font-size:${font};padding-inline:${padX}`
+      `font-size:${dimensions.fontSize};padding-inline:${dimensions.paddingX};line-height:${dimensions.lineHeight}`
     );
     // Fields and addons take no vertical padding, so the group keeps its size height
     // (a regular-size field's padding would otherwise stretch a 31px group to ~38px).
@@ -1506,10 +1417,12 @@ export function addComponents(): void {
       `.input-group-${size}>.form-control,.input-group-${size}>.form-select,.input-group-${size}>.input-group-text`,
       "padding-block:0"
     );
-    addRaw(`.input-group-${size}>.btn`, `border-radius:calc(${radius} - 3px)`);
-    addRaw(`.input-group-${size}>.btn.btn-icon`, `min-inline-size:${height - 6}px;padding-inline:0`);
+    addRaw(`.input-group-${size}>.btn`, `border-radius:calc(${radius} - ${dimensions.inputGroupButtonMargin})`);
+    addRaw(
+      `.input-group-${size}>.btn.btn-icon`,
+      `min-inline-size:calc(${dimensions.height} - ${dimensions.inputGroupButtonMargin} - ${dimensions.inputGroupButtonMargin});padding-inline:0`
+    );
   }
-  add("input-group-md", "");
   add("is-valid", "border-color:rgb(var(--aksara-success)/.7)");
   add("is-invalid", "border-color:rgb(var(--aksara-danger)/.7)");
   addRaw(
@@ -1520,54 +1433,22 @@ export function addComponents(): void {
     ".is-invalid:focus,.form-control.is-invalid:focus,.form-select.is-invalid:focus",
     "border-color:rgb(var(--aksara-danger));box-shadow:inset 0 0 0 var(--aksara-ring-width,2px) rgb(var(--aksara-danger)/.3)"
   );
-  add(
-    "form-control-xs",
-    "padding:.1875rem .375rem;font-size:.75rem;line-height:1.4;min-height:26px;height:26px;box-sizing:border-box;border-radius:var(--aksara-radius-sm)"
-  );
-  add(
-    "form-select-xs",
-    "padding:.1875rem 1.75rem .1875rem .375rem;font-size:.75rem;line-height:1.4;min-height:26px;height:26px;box-sizing:border-box;border-radius:var(--aksara-radius-sm);background-position:right .375rem center;background-size:12px 8px"
-  );
-  add(
-    "form-control-sm",
-    "padding:.25rem .5rem;font-size:.875rem;line-height:1.5;min-height:31px;height:31px;box-sizing:border-box;border-radius:var(--aksara-radius-sm)"
-  );
-  add(
-    "form-select-sm",
-    "padding:.25rem 2rem .25rem .5rem;font-size:.875rem;line-height:1.5;min-height:31px;height:31px;box-sizing:border-box;border-radius:var(--aksara-radius-sm);background-position:right .5rem center;background-size:14px 10px"
-  );
-  add(
-    "form-control-md",
-    "padding:.5rem .75rem;font-size:1rem;line-height:1.5;min-height:42px;height:42px;box-sizing:border-box"
-  );
-  add(
-    "form-select-md",
-    "padding:.5rem 2.25rem .5rem .75rem;font-size:1rem;line-height:1.5;min-height:42px;height:42px;box-sizing:border-box;background-position:right .75rem center;background-size:16px 12px"
-  );
-  add(
-    "form-control-lg",
-    "padding:.75rem 1rem;font-size:1.125rem;line-height:1.5;min-height:48px;height:48px;box-sizing:border-box;border-radius:var(--aksara-radius-md,.5rem)"
-  );
-  add(
-    "form-select-lg",
-    "padding:.75rem 2.5rem .75rem 1rem;font-size:1.125rem;line-height:1.5;min-height:48px;height:48px;box-sizing:border-box;border-radius:var(--aksara-radius-md,.5rem);background-position:right 1rem center;background-size:18px 14px"
-  );
-  add(
-    "form-control-xl",
-    "padding:.875rem 1.125rem;font-size:1.25rem;line-height:1.5;min-height:56px;height:56px;box-sizing:border-box;border-radius:var(--aksara-radius-md,.5rem)"
-  );
-  add(
-    "form-select-xl",
-    "padding:.875rem 2.75rem .875rem 1.125rem;font-size:1.25rem;line-height:1.5;min-height:56px;height:56px;box-sizing:border-box;border-radius:var(--aksara-radius-md,.5rem);background-position:right 1.125rem center;background-size:20px 16px"
-  );
-  add(
-    "form-control-2xl",
-    "padding:1rem 1.25rem;font-size:1.5rem;line-height:1.5;min-height:64px;height:64px;box-sizing:border-box;border-radius:var(--aksara-radius-lg,.75rem)"
-  );
-  add(
-    "form-select-2xl",
-    "padding:1rem 3rem 1rem 1.25rem;font-size:1.5rem;line-height:1.5;min-height:64px;height:64px;box-sizing:border-box;border-radius:var(--aksara-radius-lg,.75rem);background-position:right 1.25rem center;background-size:22px 18px"
-  );
+  for (const [size, dimensions] of Object.entries(CONTROL_SIZES)) {
+    const radius =
+      size === "xs" || size === "sm"
+        ? "var(--aksara-radius-sm)"
+        : size === "2xl"
+          ? "var(--aksara-radius-lg,.75rem)"
+          : "var(--aksara-control-radius,.625rem)";
+    add(
+      `form-control-${size}`,
+      `box-sizing:border-box;height:${dimensions.height};min-height:${dimensions.height};padding:${dimensions.paddingY} ${dimensions.paddingX};font-size:${dimensions.fontSize};line-height:${dimensions.lineHeight};border-radius:${radius}`
+    );
+    add(
+      `form-select-${size}`,
+      `box-sizing:border-box;height:${dimensions.height};min-height:${dimensions.height};padding:${dimensions.paddingY} 2.25rem ${dimensions.paddingY} ${dimensions.paddingX};font-size:${dimensions.fontSize};line-height:${dimensions.lineHeight};border-radius:${radius}`
+    );
+  }
   addRaw(
     ".form-control:focus,.form-select:focus",
     "color:var(--aksara-text-body);border-color:rgb(var(--aksara-primary)/.7);box-shadow:var(--aksara-ring);outline:0"
@@ -1576,19 +1457,12 @@ export function addComponents(): void {
   // mixing them with text inputs or selects lines up and does not shift when a field appears.
   addRaw(
     ".form-check,.form-switch,.form-radio",
-    "display:inline-flex;align-items:center;gap:.5rem;min-height:42px;line-height:1.5;margin-bottom:0"
+    `display:inline-flex;align-items:center;gap:.5rem;min-height:${CONTROL_SIZES.md.height};height:${CONTROL_SIZES.md.height};line-height:${CONTROL_SIZES.md.lineHeight};margin-bottom:0`
   );
-  for (const [size, height] of [
-    ["xs", 26],
-    ["sm", 31],
-    ["md", 42],
-    ["lg", 48],
-    ["xl", 56],
-    ["2xl", 64]
-  ] as const) {
+  for (const [size, dimensions] of Object.entries(CONTROL_SIZES)) {
     addRaw(
       [".form-check", ".form-switch", ".form-radio"].map((base) => `${base}-${size},${base}${base}-${size}`).join(","),
-      `min-height:${height}px;height:${height}px;line-height:1.5`
+      `min-height:${dimensions.height};height:${dimensions.height};line-height:${dimensions.lineHeight}`
     );
   }
   addRaw(
@@ -1911,6 +1785,7 @@ export function addComponents(): void {
  */
 export function addSelectEnhancer(): void {
   const E = "var(--aksara-duration,.18s) var(--aksara-ease,ease)";
+  const md = CONTROL_SIZES.md;
   addRaw(
     ".ts-hidden-accessible",
     "border:0!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;overflow:hidden!important;padding:0!important;position:absolute!important;width:1px!important;white-space:nowrap!important"
@@ -1920,7 +1795,7 @@ export function addSelectEnhancer(): void {
   add("form-select-native", "");
   addRaw(
     'select.form-select[multiple],select.form-select[size]:not([size="1"])',
-    "height:auto;padding-inline-end:.875rem;background-image:none"
+    `height:auto;padding-inline-end:${md.paddingX};background-image:none`
   );
   addRaw(
     ".ts-wrapper.form-select,.ts-wrapper.form-control",
@@ -1928,17 +1803,23 @@ export function addSelectEnhancer(): void {
   );
   add(
     "ts-control",
-    `position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem;width:100%;min-height:42px;padding:.375rem 2.25rem .375rem .875rem;overflow:hidden;font-size:.9375rem;line-height:1.5;color:var(--aksara-text-body);background:var(--aksara-surface) url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23a09b94' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") no-repeat right .75rem center/16px 12px;border:1px solid var(--aksara-border);border-radius:var(--aksara-control-radius,.625rem);cursor:pointer;transition:border-color ${E},box-shadow ${E}`
+    `position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem;width:100%;min-height:${md.height};padding:${md.paddingY} calc(${md.paddingX} + ${md.fontSize} + ${md.paddingX}) ${md.paddingY} ${md.paddingX};overflow:hidden;font-size:${md.fontSize};line-height:${md.lineHeight};color:var(--aksara-text-body);background:var(--aksara-surface) url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23a09b94' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") no-repeat right ${md.paddingX} center/${md.fontSize} ${scaleControlLength(md.fontSize, 0.75)};border:var(--aksara-control-border-width,1px) solid var(--aksara-border);border-radius:var(--aksara-control-radius,.625rem);cursor:pointer;transition:border-color ${E},box-shadow ${E}`
   );
-  addRaw("[dir='rtl'] .ts-control", "padding:.375rem .875rem .375rem 2.25rem;background-position:left .75rem center");
+  addRaw(
+    "[dir='rtl'] .ts-control",
+    `padding:${md.paddingY} ${md.paddingX} ${md.paddingY} calc(${md.paddingX} + ${md.fontSize} + ${md.paddingX});background-position:left ${md.paddingX} center`
+  );
   addRaw(".ts-wrapper:not(.focus):not(.disabled):hover .ts-control", "border-color:var(--aksara-border-strong)");
   addRaw(".ts-wrapper.focus .ts-control", "border-color:rgb(var(--aksara-primary)/.7);box-shadow:var(--aksara-ring)");
   addRaw(".ts-wrapper.dropdown-active .ts-control", "border-color:rgb(var(--aksara-primary)/.7)");
   addRaw(
     ".ts-control>input",
-    "flex:1 1 4rem;min-width:4rem;max-width:100%;margin:0;padding:0;border:0;outline:0;background:transparent;box-shadow:none;color:inherit;font:inherit;line-height:inherit"
+    "flex:1 1 4rem;align-self:center;min-width:4rem;max-width:100%;width:auto;height:1lh;min-height:0;max-height:1lh;margin:0;padding-block:0;padding-inline:0;border:0;outline:0;background:transparent;box-shadow:none;color:inherit;font:inherit;line-height:inherit"
   );
-  addRaw(".ts-control>input::placeholder", "color:var(--aksara-text-body-tertiary);opacity:1");
+  addRaw(
+    ".ts-control>input::placeholder",
+    "font-size:.9375em;line-height:inherit;color:var(--aksara-text-body-tertiary);opacity:1"
+  );
   addRaw(".ts-wrapper.single.input-active .ts-control", "cursor:text");
   // A flex item keeps its text width unless allowed to shrink: without max-width/min-width a long
   // label runs under the chevron instead of ending in an ellipsis
@@ -1948,10 +1829,10 @@ export function addSelectEnhancer(): void {
   );
   addRaw(".ts-wrapper.input-hidden .ts-control>input", "position:absolute;left:-10000px;opacity:0");
   // Multiple: selected values render as soft chips.
-  addRaw(".ts-wrapper.multi.has-items .ts-control", "padding-inline-start:.375rem");
+  addRaw(".ts-wrapper.multi.has-items .ts-control", `padding-inline-start:${scaleControlLength(md.paddingX, 0.5)}`);
   addRaw(
     ".ts-wrapper.multi .ts-control>.item",
-    `display:inline-flex;align-items:center;gap:.25rem;max-width:100%;padding:.125rem .5rem;border-radius:.4375rem;background:var(--aksara-bg-subtle);border:1px solid var(--aksara-border-subtle);color:var(--aksara-text-body);font-size:.8125rem;font-weight:500;line-height:1.5;cursor:pointer;transition:background-color ${E},border-color ${E}`
+    `display:inline-flex;align-items:center;gap:.25rem;max-width:100%;padding:${scaleControlLength(md.paddingY, 0.25)} ${scaleControlLength(md.paddingX, 0.5)};border-radius:.4375rem;background:var(--aksara-bg-subtle);border:var(--aksara-control-border-width,1px) solid var(--aksara-border-subtle);color:var(--aksara-text-body);font-size:${scaleControlLength(md.fontSize, 0.875)};font-weight:500;line-height:${md.lineHeight};cursor:pointer;transition:background-color ${E},border-color ${E}`
   );
   addRaw(
     ".ts-wrapper.multi .ts-control>.item.active",
@@ -1963,11 +1844,18 @@ export function addSelectEnhancer(): void {
   );
   addRaw(".ts-wrapper .item>.remove:hover", "background:rgb(var(--aksara-danger)/.12);color:rgb(var(--aksara-danger))");
   addRaw(
+    ".ts-wrapper .item>.remove,.ts-wrapper .item>.remove:hover,.ts-wrapper .item>.remove:focus",
+    "border:0;background:transparent;box-shadow:none;outline:0"
+  );
+  addRaw(
     ".ts-wrapper .clear-button",
-    "position:absolute;inset-block:0;inset-inline-end:2.25rem;display:flex;align-items:center;padding:0 .25rem;color:var(--aksara-text-body-tertiary);font-size:1.125rem;line-height:1;cursor:pointer;opacity:0;transition:opacity .15s ease,color .15s ease"
+    "position:absolute;inset-block:0;inset-inline-end:2.25rem;display:flex;align-items:center;padding:0 .25rem;border:0;background:transparent;appearance:none;box-shadow:none;color:var(--aksara-text-body-tertiary);font-size:1.125rem;line-height:1;cursor:pointer;opacity:0;transition:opacity .15s ease,color .15s ease"
   );
   addRaw(".ts-wrapper.has-items:hover .clear-button,.ts-wrapper.focus.has-items .clear-button", "opacity:1");
-  addRaw(".ts-wrapper .clear-button:hover", "color:var(--aksara-text-body)");
+  addRaw(
+    ".ts-wrapper .clear-button:hover",
+    "border:0;background:transparent;box-shadow:none;color:var(--aksara-text-body)"
+  );
   addRaw(".ts-wrapper.plugin-clear_button .ts-control", "padding-inline-end:3.75rem");
   addRaw(
     ".ts-wrapper.disabled .ts-control,.ts-wrapper.locked .ts-control",
@@ -1987,16 +1875,10 @@ export function addSelectEnhancer(): void {
     ".ts-wrapper.is-valid.focus .ts-control",
     "border-color:rgb(var(--aksara-success));box-shadow:inset 0 0 0 var(--aksara-ring-width,2px) rgb(var(--aksara-success)/.3)"
   );
-  for (const [size, height, padY, padX, font] of [
-    ["xs", 26, ".0625rem", ".375rem", ".75rem"],
-    ["sm", 31, ".1875rem", ".5rem", ".875rem"],
-    ["lg", 48, ".5rem", "1rem", "1.0625rem"],
-    ["xl", 56, ".75rem", "1.125rem", "1.25rem"],
-    ["2xl", 64, ".875rem", "1.25rem", "1.5rem"]
-  ] as const) {
+  for (const [size, dimensions] of Object.entries(CONTROL_SIZES)) {
     addRaw(
       `.ts-wrapper.form-select-${size} .ts-control`,
-      `min-height:${height}px;padding-block:${padY};padding-inline-start:${padX};font-size:${font}`
+      `min-height:${dimensions.height};padding-block:${dimensions.paddingY};padding-inline-start:${dimensions.paddingX};font-size:${dimensions.fontSize};line-height:${dimensions.lineHeight}`
     );
   }
   // Dropdown panel: mounted on <body> so cards and scroll containers never clip it.
@@ -2133,7 +2015,7 @@ export function addSheets(): void {
     "sheet-section-title",
     "padding:.75rem .75rem .375rem;color:var(--aksara-text-body-tertiary);font-size:.6875rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase"
   );
-  add("sheet-divider", "height:1px;margin:.375rem .75rem;background:var(--aksara-border-subtle)");
+  add("sheet-divider", "height:1px;margin:.375rem -1rem;background:var(--aksara-border-subtle)");
   add(
     "sheet-item",
     `display:flex;align-items:center;gap:.875rem;width:100%;min-height:3rem;padding:.5rem .75rem;border:0;border-radius:var(--aksara-radius-md);background:transparent;color:var(--aksara-text-body);font:inherit;font-size:.9375rem;line-height:1.35;text-align:start;text-decoration:none;cursor:pointer;transition:background-color ${E}`
@@ -2174,6 +2056,11 @@ export function addSheets(): void {
     "sheet-grid-icon",
     "display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;inline-size:3.5rem;block-size:3.5rem;border-radius:1.125rem;background:color-mix(in srgb,currentColor 12%,var(--aksara-surface-raised));font-size:1.625rem"
   );
+  // Component rules are emitted after the color utilities, so preserve solid app-tile
+  // backgrounds when a grid icon also uses `bg-text-{color}`.
+  for (const name of Object.keys(colors)) {
+    addRaw(`.sheet-grid-icon.${escapeClass(`bg-text-${name}`)}`, `background-color:${colorValue(name)}`);
+  }
   add(
     "sheet-grid-label",
     "display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--aksara-text-body)"
@@ -2218,6 +2105,8 @@ export function belowBreakpoint(minWidth: string): string {
  */
 export function addComponentVariants(): void {
   const componentBreakpoints: Array<[string, string]> = Object.entries(breakpoints);
+  const md = CONTROL_SIZES.md;
+  const floatingLabelReserve = scaleControlLength(md.fontSize, 1.375);
   const darkScope =
     "--aksara-surface:rgb(var(--aksara-dark));--aksara-surface-raised:rgb(var(--aksara-dark));--aksara-border:rgb(var(--aksara-light)/.18);--aksara-border-strong:rgb(var(--aksara-light)/.26);--aksara-bg-subtle:rgb(var(--aksara-light)/.06);--aksara-border-subtle:rgb(var(--aksara-light)/.12);--aksara-text-body:rgb(var(--aksara-light));--aksara-text-subtle:rgb(var(--aksara-light)/.72);color:var(--aksara-text-body)";
 
@@ -2225,18 +2114,21 @@ export function addComponentVariants(): void {
   addRaw(".form-floating", "position:relative");
   addRaw(
     ".form-floating>.form-control,.form-floating>.form-select",
-    "height:3.5rem;min-height:3.5rem;padding-block:1.625rem .5rem;padding-inline:.875rem;line-height:1.25"
+    `height:calc(${md.height} + ${floatingLabelReserve});min-height:calc(${md.height} + ${floatingLabelReserve});padding-block:calc(${md.paddingY} + ${floatingLabelReserve}) ${md.paddingY};padding-inline:${md.paddingX};font-size:${md.fontSize};line-height:${md.lineHeight}`
   );
-  addRaw(".form-floating>textarea.form-control", "height:auto;min-height:6rem");
+  addRaw(
+    ".form-floating>textarea.form-control",
+    `height:auto;min-height:calc(${md.height} + ${floatingLabelReserve} + ${scaleControlLength(md.fontSize, md.lineHeight)});max-height:none;padding-block:calc(${md.paddingY} + ${floatingLabelReserve}) ${md.paddingY};padding-inline:${md.paddingX};font-size:${md.fontSize};line-height:${md.lineHeight}`
+  );
   addRaw(
     ".form-floating>label",
-    "position:absolute;inset-block-start:0;inset-inline-start:0;z-index:2;max-width:100%;padding:calc(1rem + 1px) calc(.875rem + 1px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--aksara-text-subtle);font-size:.9375rem;line-height:1.25;pointer-events:none;transform-origin:calc(.875rem + 1px) 0;transition:transform .15s ease,opacity .15s ease"
+    `position:absolute;inset-block-start:0;inset-inline-start:0;z-index:2;display:flex;align-items:center;width:100%;height:100%;max-width:100%;padding-inline:calc(${md.paddingX} + 1px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--aksara-text-subtle);font-size:${md.fontSize};line-height:${md.lineHeight};pointer-events:none;transform-origin:calc(${md.paddingX} + 1px) 0;transition:transform .15s ease,opacity .15s ease`
   );
-  addRaw("[dir='rtl'] .form-floating>label", "transform-origin:calc(100% - .875rem - 1px) 0");
+  addRaw("[dir='rtl'] .form-floating>label", `transform-origin:calc(100% - ${md.paddingX} - 1px) 0`);
   addRaw(".form-floating>.form-control::placeholder", "color:transparent");
   addRaw(
     ".form-floating>.form-control:focus~label,.form-floating>.form-control:not(:placeholder-shown)~label,.form-floating>.form-select~label",
-    "transform:scale(.85) translateY(-.625rem);opacity:.8"
+    `transform:scale(.85) translateY(calc(-50% + ${md.paddingY} + 1px + ${scaleControlLength(md.fontSize, 0.625)}));opacity:.8`
   );
 
   // Table
@@ -2524,4 +2416,249 @@ export function addAppComponents(): void {
     "@media (min-width:992px){.media-modal-sidebar{width:26rem}}",
     "[dir='rtl'] .media-modal-prev .mdi,[dir='rtl'] .media-modal-next .mdi{transform:scaleX(-1)}"
   );
+
+  // Shared control scale. All semantic modifiers and control families use CONTROL_SIZES above.
+  for (const [size, dimensions] of Object.entries(CONTROL_SIZES)) {
+    const {
+      height,
+      fontSize: font,
+      lineHeight,
+      paddingY: padY,
+      paddingX: padX,
+      choice,
+      switch: switchWidth
+    } = dimensions;
+    addRaw(
+      `.btn-${size},.btn-group-${size}>.btn,.form-control-${size},.form-select-${size}`,
+      `box-sizing:border-box;min-height:${height};max-height:${height};height:${height};padding-block:${padY};font-size:${font};line-height:${lineHeight}`
+    );
+    addRaw(`.btn-${size},.btn-group-${size}>.btn`, `padding-inline:${padX}`);
+    addRaw(`.form-control-${size}`, `padding-inline:${padX}`);
+    addRaw(
+      `.form-select-${size}`,
+      `padding-inline-start:${padX};padding-inline-end:calc(${padX} + ${font} + ${padX});background-position:right ${padX} center;background-size:${font} ${scaleControlLength(font, 0.75)}`
+    );
+    addRaw(`[dir='rtl'] .form-select-${size}`, `background-position:left ${padX} center`);
+    addRaw(
+      `.form-control-color.form-control-${size}`,
+      `box-sizing:border-box;inline-size:${height};min-height:${height};max-height:${height};height:${height};padding:${padY};font-size:${font};line-height:${lineHeight}`
+    );
+    addRaw(
+      `input[type='file'].form-control-${size}`,
+      `height:${height};min-height:${height};max-height:${height};padding-block:0;padding-inline-start:0;line-height:${lineHeight}`
+    );
+    addRaw(
+      `select.form-select-${size}[multiple],select.form-select-${size}[size]:not([size='1'])`,
+      `height:auto;min-height:0;max-height:none;padding-block:${padY};padding-inline-end:${padX};background-image:none`
+    );
+    addRaw(
+      `textarea.form-control.form-control-${size}`,
+      `height:auto;min-height:${height};max-height:none;padding-block:${padY};font-size:${font};line-height:${lineHeight}`
+    );
+    addRaw(
+      `.ts-wrapper.form-select-${size} .ts-control`,
+      `box-sizing:border-box;display:flex;align-items:center;min-height:${height};height:${height};max-height:${height};padding-block:${padY};padding-inline-start:${padX};font-size:${font};line-height:${lineHeight};background-position:right ${padX} center;background-size:${font} ${scaleControlLength(font, 0.75)}`
+    );
+    addRaw(`[dir='rtl'] .ts-wrapper.form-select-${size} .ts-control`, `background-position:left ${padX} center`);
+    addRaw(
+      `.form-check-${size} input:not(.form-switch *),.form-switch-${size} input,.form-radio-${size} input`,
+      `font-size:${font}`
+    );
+    addRaw(
+      `.form-check-${size},.form-switch-${size},.form-radio-${size}`,
+      `display:inline-flex;align-items:center;min-height:${height};height:${height};line-height:${lineHeight}`
+    );
+    addRaw(
+      `.form-check-${size} .form-check-label,.form-switch-${size} .form-check-label,.form-radio-${size} .form-check-label`,
+      `font-size:${font};line-height:${lineHeight}`
+    );
+    addRaw(
+      `.form-check-${size} .form-check-input:not(.form-switch *),.form-radio-${size} input`,
+      `width:${choice};height:${choice}`
+    );
+    const switchThumb = `calc(${choice} - ${dimensions.switchThumbInset} - ${dimensions.switchThumbInset})`;
+    addRaw(
+      `.form-switch-${size} input,.form-switch-${size} .form-check-input`,
+      `width:${switchWidth};height:${choice};border:0`
+    );
+    addRaw(
+      `.form-switch-${size} input::before,.form-switch-${size} .form-check-input::before`,
+      `width:${switchThumb};height:${switchThumb}`
+    );
+    addRaw(
+      `.form-switch-${size} input:checked::before,.form-switch-${size} .form-check-input:checked::before`,
+      `transform:translateX(calc(${switchWidth} - ${choice}))`
+    );
+    addRaw(`.form-range-${size}`, `height:${height}`);
+    addRaw(`.pagination-${size} .page-link`, `height:${height};min-width:${height}`);
+    addRaw(
+      `.input-group-${size}>.form-control,.input-group-${size}>.form-select,.input-group-${size}>.input-group-text,.input-group-${size}>.btn`,
+      `box-sizing:border-box;min-height:${height};max-height:${height};height:${height};padding-block:${padY};font-size:${font};line-height:${lineHeight}`
+    );
+    addRaw(
+      `.form-range-${size}::-webkit-slider-thumb,.form-range-${size}::-moz-range-thumb`,
+      `inline-size:${choice};block-size:${choice}`
+    );
+    addRaw(
+      `.form-range-${size}::-webkit-slider-thumb`,
+      `margin-block-start:calc(${scaleControlLength(padY, 0.5)} - ${scaleControlLength(choice, 0.5)})`
+    );
+    addRaw(
+      `.btn-${size}.btn-icon,.btn-group-${size}>.btn-icon,.btn-group-${size}>.btn.btn-icon`,
+      `inline-size:${height};block-size:${height}`
+    );
+  }
+  const { fontSize: normalFont, paddingY: normalPadY, paddingX: normalPadX } = CONTROL_SIZES.md;
+  const normalHeightCss = CONTROL_SIZES.md.height;
+  const floatingLabelReserve = scaleControlLength(normalFont, 1.375);
+  addRaw(
+    ".btn:not(:is(.btn-xs,.btn-sm,.btn-md,.btn-lg,.btn-xl,.btn-2xl))",
+    `box-sizing:border-box;min-height:${normalHeightCss};max-height:${normalHeightCss};height:${normalHeightCss};padding-block:${normalPadY};padding-inline:${normalPadX};font-size:${normalFont};line-height:${CONTROL_SIZES.md.lineHeight}`
+  );
+  addRaw(
+    ".form-control:not(:is(.form-control-xs,.form-control-sm,.form-control-md,.form-control-lg,.form-control-xl,.form-control-2xl)),.form-select:not(:is(.form-select-xs,.form-select-sm,.form-select-md,.form-select-lg,.form-select-xl,.form-select-2xl))",
+    `box-sizing:border-box;height:${normalHeightCss};min-height:${normalHeightCss};font-size:${normalFont};line-height:${CONTROL_SIZES.md.lineHeight}`
+  );
+  addRaw(
+    ".form-control:not(:is(.form-control-xs,.form-control-sm,.form-control-md,.form-control-lg,.form-control-xl,.form-control-2xl))",
+    `padding-inline:${normalPadX}`
+  );
+  addRaw(
+    "[dir='rtl'] .form-select:not(:is(.form-select-xs,.form-select-sm,.form-select-md,.form-select-lg,.form-select-xl,.form-select-2xl))",
+    `background-position:left ${normalPadX} center`
+  );
+  addRaw(
+    ".form-control-plaintext",
+    `box-sizing:border-box;height:${normalHeightCss};min-height:${normalHeightCss};padding:${normalPadY} 0;font-size:${normalFont};line-height:${CONTROL_SIZES.md.lineHeight}`
+  );
+  for (const [size, dimensions] of Object.entries(CONTROL_SIZES)) {
+    addRaw(
+      `.form-control-plaintext.form-control-${size}`,
+      `height:${dimensions.height};min-height:${dimensions.height};padding:${dimensions.paddingY} 0;font-size:${dimensions.fontSize};line-height:${dimensions.lineHeight}`
+    );
+  }
+  addRaw(
+    ".form-control-color:not(.form-control-xs):not(.form-control-sm):not(.form-control-md):not(.form-control-lg):not(.form-control-xl):not(.form-control-2xl)",
+    `box-sizing:border-box;inline-size:${CONTROL_SIZES.md.height};min-height:${CONTROL_SIZES.md.height};max-height:${CONTROL_SIZES.md.height};height:${CONTROL_SIZES.md.height};padding:${normalPadY};font-size:${normalFont};line-height:${CONTROL_SIZES.md.lineHeight}`
+  );
+  addRaw(
+    "input[type='file'].form-control:not(:is(.form-control-xs,.form-control-sm,.form-control-md,.form-control-lg,.form-control-xl,.form-control-2xl))",
+    `height:${normalHeightCss};min-height:${normalHeightCss};max-height:${normalHeightCss};padding-block:0;padding-inline-start:0;line-height:${CONTROL_SIZES.md.lineHeight}`
+  );
+  addRaw(
+    "select.form-select[multiple],select.form-select[size]:not([size='1'])",
+    `height:auto;min-height:0;max-height:none;padding-block:${normalPadY};padding-inline-end:${normalPadX};background-image:none`
+  );
+  addRaw("input[type='number'].form-control", "font-variant-numeric:tabular-nums");
+  addRaw(
+    "textarea.form-control:not(:is(.form-control-xs,.form-control-sm,.form-control-md,.form-control-lg,.form-control-xl,.form-control-2xl))",
+    `height:auto;min-height:${normalHeightCss};padding-block:${normalPadY};font-size:${normalFont};line-height:${CONTROL_SIZES.md.lineHeight}`
+  );
+  addRaw(
+    ".ts-wrapper.form-select:not(:is(.form-select-xs,.form-select-sm,.form-select-md,.form-select-lg,.form-select-xl,.form-select-2xl)) .ts-control",
+    `box-sizing:border-box;display:flex;align-items:center;min-height:${normalHeightCss};height:${normalHeightCss};max-height:${normalHeightCss};padding-block:${normalPadY};padding-inline-start:${normalPadX};font-size:${normalFont};line-height:${CONTROL_SIZES.md.lineHeight}`
+  );
+  // Multi-select chips need their own compact row geometry. Using the single-select
+  // vertical padding around wrapped chips made two short values grow into a tall field.
+  addRaw(
+    ".ts-wrapper.multi .ts-control",
+    `box-sizing:border-box;display:flex;align-items:center;align-content:center;min-height:var(--aksara-control-md-height,${CONTROL_SIZES.md.height});height:auto;max-height:none;padding-block:${scaleControlLength(normalPadY, 0.5)};line-height:${CONTROL_SIZES.md.lineHeight}`
+  );
+  addRaw(
+    ".ts-wrapper.multi .ts-control>.item",
+    `padding-block:${scaleControlLength(normalPadY, 0.25)};line-height:${CONTROL_SIZES.md.lineHeight}`
+  );
+  for (const [size, dimensions] of Object.entries(CONTROL_SIZES)) {
+    addRaw(
+      `.ts-wrapper.multi.form-select-${size} .ts-control`,
+      `min-height:${dimensions.height};padding-block:${scaleControlLength(dimensions.paddingY, 0.5)};font-size:${dimensions.fontSize};line-height:${dimensions.lineHeight}`
+    );
+  }
+  addRaw(
+    ".input-group:not(.input-group-xs):not(.input-group-sm):not(.input-group-md):not(.input-group-lg):not(.input-group-xl):not(.input-group-2xl)>.btn,.input-group:not(.input-group-xs):not(.input-group-sm):not(.input-group-md):not(.input-group-lg):not(.input-group-xl):not(.input-group-2xl)>.dropdown>.btn",
+    `box-sizing:border-box;align-self:center;height:calc(${CONTROL_SIZES.md.height} - ${CONTROL_SIZES.md.inputGroupButtonMargin} - ${CONTROL_SIZES.md.inputGroupButtonMargin} - ${CONTROL_SIZES.md.inputGroupButtonGap});min-height:calc(${CONTROL_SIZES.md.height} - ${CONTROL_SIZES.md.inputGroupButtonMargin} - ${CONTROL_SIZES.md.inputGroupButtonMargin} - ${CONTROL_SIZES.md.inputGroupButtonGap});max-height:calc(${CONTROL_SIZES.md.height} - ${CONTROL_SIZES.md.inputGroupButtonMargin} - ${CONTROL_SIZES.md.inputGroupButtonMargin} - ${CONTROL_SIZES.md.inputGroupButtonGap});margin:${CONTROL_SIZES.md.inputGroupButtonMargin};padding-block:0;line-height:${CONTROL_SIZES.md.lineHeight}`
+  );
+  addRaw(
+    ".form-check:not(:is(.form-check-xs,.form-check-sm,.form-check-md,.form-check-lg,.form-check-xl,.form-check-2xl)),.form-switch:not(:is(.form-switch-xs,.form-switch-sm,.form-switch-md,.form-switch-lg,.form-switch-xl,.form-switch-2xl)),.form-radio:not(:is(.form-radio-xs,.form-radio-sm,.form-radio-md,.form-radio-lg,.form-radio-xl,.form-radio-2xl))",
+    `display:inline-flex;align-items:center;min-height:${normalHeightCss};height:${normalHeightCss};line-height:${CONTROL_SIZES.md.lineHeight}`
+  );
+  addRaw(
+    ".form-check:not(:is(.form-check-xs,.form-check-sm,.form-check-md,.form-check-lg,.form-check-xl,.form-check-2xl)) .form-check-label,.form-switch:not(:is(.form-switch-xs,.form-switch-sm,.form-switch-md,.form-switch-lg,.form-switch-xl,.form-switch-2xl)) .form-check-label,.form-radio:not(:is(.form-radio-xs,.form-radio-sm,.form-radio-md,.form-radio-lg,.form-radio-xl,.form-radio-2xl)) .form-check-label",
+    `font-size:${normalFont};line-height:${CONTROL_SIZES.md.lineHeight}`
+  );
+  addRaw(
+    ".form-range:not(:is(.form-range-xs,.form-range-sm,.form-range-md,.form-range-lg,.form-range-xl,.form-range-2xl))",
+    `height:${normalHeightCss}`
+  );
+  // Floating controls reserve a label row, so their own geometry must survive the shared
+  // single-line control sizing rules above.
+  addRaw(
+    ".form-floating>.form-control,.form-floating>.form-select",
+    `box-sizing:border-box;height:calc(${normalHeightCss} + ${floatingLabelReserve});min-height:calc(${normalHeightCss} + ${floatingLabelReserve});max-height:none;padding-block:calc(${normalPadY} + ${floatingLabelReserve}) ${normalPadY};padding-inline:${normalPadX};font-size:${normalFont};line-height:${CONTROL_SIZES.md.lineHeight}`
+  );
+  addRaw(
+    ".form-floating>textarea.form-control",
+    `height:auto;min-height:calc(${normalHeightCss} + ${floatingLabelReserve} + ${scaleControlLength(normalFont, CONTROL_SIZES.md.lineHeight)});max-height:none;padding-block:calc(${normalPadY} + ${floatingLabelReserve}) ${normalPadY};padding-inline:${normalPadX};font-size:${normalFont};line-height:${CONTROL_SIZES.md.lineHeight}`
+  );
+  addRaw(
+    ".input-group:not(.input-group-xs):not(.input-group-sm):not(.input-group-md):not(.input-group-lg):not(.input-group-xl):not(.input-group-2xl)",
+    `box-sizing:border-box;min-height:${normalHeightCss};height:${normalHeightCss}`
+  );
+  addRaw(
+    ".input-group>.form-control,.input-group>.form-select,.input-group>.form-icon>.form-control",
+    "height:auto;min-height:0;max-height:none;padding-block:0;border:0;border-radius:0;background-color:transparent;box-shadow:none"
+  );
+  addRaw(
+    ".input-group>.ts-wrapper",
+    "display:flex;align-items:stretch;align-self:stretch;flex:1 1 auto;width:1%;min-width:0;height:auto;min-height:0;margin:0;padding:0;border:0;background:transparent;box-shadow:none"
+  );
+  addRaw(
+    ".input-group>.ts-wrapper .ts-control",
+    "align-self:stretch;flex:1 1 auto;width:100%;height:auto;min-height:0;max-height:none;padding-block:0;border:0;border-radius:0;box-shadow:none"
+  );
+  addRaw(
+    ".input-group>.ts-wrapper.form-select:not(:is(.form-select-xs,.form-select-sm,.form-select-md,.form-select-lg,.form-select-xl,.form-select-2xl)) .ts-control",
+    "height:auto;min-height:0;max-height:none;padding-block:0;border:0;border-radius:0;box-shadow:none"
+  );
+  for (const [size, dimensions] of Object.entries(CONTROL_SIZES)) {
+    addRaw(`.input-group-${size}`, `box-sizing:border-box;min-height:${dimensions.height};height:${dimensions.height}`);
+    addRaw(
+      `.input-group-${size}>.form-control,.input-group-${size}>.form-select,.input-group-${size}>.form-icon>.form-control,.input-group-${size}>.ts-wrapper .ts-control`,
+      "height:auto;min-height:0;max-height:none;padding-block:0;border:0;border-radius:0;box-shadow:none"
+    );
+    addRaw(
+      `.input-group-${size}>.btn,.input-group-${size}>.dropdown>.btn`,
+      `box-sizing:border-box;align-self:center;height:calc(${dimensions.height} - ${dimensions.inputGroupButtonMargin} - ${dimensions.inputGroupButtonMargin} - ${dimensions.inputGroupButtonGap});min-height:calc(${dimensions.height} - ${dimensions.inputGroupButtonMargin} - ${dimensions.inputGroupButtonMargin} - ${dimensions.inputGroupButtonGap});max-height:calc(${dimensions.height} - ${dimensions.inputGroupButtonMargin} - ${dimensions.inputGroupButtonMargin} - ${dimensions.inputGroupButtonGap});margin:${dimensions.inputGroupButtonMargin};padding-block:0;line-height:${dimensions.lineHeight}`
+    );
+    addRaw(
+      `.input-group-${size}>.ts-wrapper`,
+      "display:flex;align-items:stretch;align-self:stretch;flex:1 1 auto;width:1%;min-width:0;height:auto;min-height:0;margin:0;padding:0;border:0;background:transparent;box-shadow:none"
+    );
+    addRaw(
+      `.input-group-${size}>.ts-wrapper.form-select-${size} .ts-control`,
+      "height:auto;min-height:0;max-height:none;padding-block:0;border:0;border-radius:0;box-shadow:none"
+    );
+  }
+  addRaw(
+    ".form-check-input:not(.form-switch *),.form-check input:not(.form-switch *),.form-radio input",
+    `width:${CONTROL_SIZES.md.choice};height:${CONTROL_SIZES.md.choice};border-width:var(--aksara-control-border-width,1px)`
+  );
+  addRaw(
+    ".form-switch input,.form-switch .form-check-input",
+    `width:${CONTROL_SIZES.md.switch};height:${CONTROL_SIZES.md.choice};border:0`
+  );
+  addRaw(
+    ".form-switch input::before,.form-switch .form-check-input::before",
+    `width:calc(${CONTROL_SIZES.md.choice} - ${CONTROL_SIZES.md.switchThumbInset} - ${CONTROL_SIZES.md.switchThumbInset});height:calc(${CONTROL_SIZES.md.choice} - ${CONTROL_SIZES.md.switchThumbInset} - ${CONTROL_SIZES.md.switchThumbInset})`
+  );
+  addRaw(
+    ".form-switch input:checked::before,.form-switch .form-check-input:checked::before",
+    `transform:translateX(calc(${CONTROL_SIZES.md.switch} - ${CONTROL_SIZES.md.choice}))`
+  );
+  addRaw(
+    "[dir='rtl'] .form-switch input:checked::before,[dir='rtl'] .form-switch .form-check-input:checked::before",
+    `transform:translateX(calc(${CONTROL_SIZES.md.choice} - ${CONTROL_SIZES.md.switch}))`
+  );
+  addRaw(".form-range", `height:${normalHeightCss};box-sizing:border-box`);
+  addRaw(".btn-icon", `inline-size:${CONTROL_SIZES.md.height};block-size:${CONTROL_SIZES.md.height};max-height:unset`);
 }

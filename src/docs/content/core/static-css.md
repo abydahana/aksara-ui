@@ -63,13 +63,13 @@ Copy the Aksara UI distribution assets into your document. Pin the version you t
     <title>Aksara UI App</title>
 
     <!-- Aksara UI CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@abydahana/aksara-ui@1.4.0/dist/aksara.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@abydahana/aksara-ui@1.5.5/dist/aksara.min.css" />
     <!-- Material Design Icons (required peer dependency) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css" />
   </head>
   <body class="bg-subtle text-body font-normal">
     <!-- Aksara UI JavaScript (runs Aksara.init() on DOMContentLoaded) -->
-    <script src="https://cdn.jsdelivr.net/npm/@abydahana/aksara-ui@1.4.0/dist/aksara.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@abydahana/aksara-ui@1.5.5/dist/aksara.min.js"></script>
   </body>
 </html>
 ```

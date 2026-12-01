@@ -16,7 +16,7 @@ Explore Bento card variations below, featuring highlight cards with subtle gradi
       <div class="bento-header">
         <div>
           <span class="badge badge-soft-primary mb-2">⭐ Featured Highlight</span>
-          <h3 class="bento-title text-2xl font-extrabold">Aksara UI v1.4.0</h3>
+          <h3 class="bento-title text-2xl font-extrabold">Aksara UI v1.5.5</h3>
           <p class="bento-subtitle">Static-first CSS, dependency-free JavaScript, and RTL-first.</p>
         </div>
         <button class="btn btn-sm btn-icon btn-soft-primary" data-clipboard="npm install @abydahana/aksara-ui @mdi/font" data-clipboard-success="✓" aria-label="Copy install command">

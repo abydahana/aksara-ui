@@ -82,6 +82,7 @@ import {
 } from "../components/index";
 import * as UI from "../components/index";
 import { cascadeRank, resolveRuntimeRule } from "../generator/aksara";
+import { CONTROL_SIZES } from "../generator/css/core";
 import { colors as buildColors } from "../generator/palette";
 import { runComponentChecks } from "./components";
 import { runDocsChecks } from "./docs";
@@ -373,26 +374,15 @@ function hasExactClassRule(name: string): boolean {
 }
 
 // ── Color opacity utilities are resolved on demand by the runtime engine ──
-// Only levels that Aksara's own components emit are precompiled (for server-rendered
-// markup); every other level is generated on demand.
 {
-  const walkFiles = (target: string): string[] =>
-    fs.statSync(target).isFile()
-      ? [target]
-      : fs.readdirSync(target).flatMap((name) => walkFiles(path.join(target, name)));
-  const componentSources = [path.join(root, "src/components"), path.join(root, "src/generator/aksara.ts")]
-    .flatMap(walkFiles)
-    .map((file) => fs.readFileSync(file, "utf8"))
-    .join("\n");
   const staticColorOpacityClasses = (
     css.match(/^\.[^\s{,:]*(?:bg|text|border|decoration|ring)-[a-z]+\\\/\d+/gm) ?? []
   ).map((selector) => selector.slice(1).replace(/\\/g, ""));
-  const notFromComponents = staticColorOpacityClasses.filter((name) => !componentSources.includes(name));
   assert(
-    notFromComponents.length === 0,
-    `Color opacity levels must not be generated statically unless components emit them: ${notFromComponents.join(" ")}`
+    staticColorOpacityClasses.length === 0,
+    `Color opacity classes must stay runtime-generated: ${staticColorOpacityClasses.join(" ")}`
   );
-  assert(staticColorOpacityClasses.length < 20, "Color opacity levels must stay runtime-generated");
+  assert(!/^\.[^\n{]*\\\[[^\n{]*\{/m.test(css), "Arbitrary bracket classes must stay runtime-generated");
 }
 for (const name of Object.keys(buildColors)) {
   assert(css.includes(`--aksara-${name}:`), `Runtime color opacity palette name has no token: --aksara-${name}`);
@@ -749,7 +739,10 @@ assert(
   ruleHas(".btn-info", "color:var(--aksara-info-foreground,rgb(255 255 255))"),
   "Info button foreground should stay light"
 );
-assert(ruleHas(".btn-sm", "min-height:31px"), "Small buttons should match small form controls (31px)");
+assert(
+  ruleHas(".btn-sm", `min-height:${CONTROL_SIZES.sm.height}`),
+  "Small buttons should use the calculated shared small control height"
+);
 assert(
   ruleHas(".input-group-sm>.form-control", "padding-block:0"),
   "Fields inside a sized input group must not stretch it past the size height"
@@ -767,31 +760,69 @@ assert(
   );
   assert(/--aksara-ring:\s*inset /.test(css), "The --aksara-ring token must be an inset shadow");
 }
-for (const [size, px] of [
-  ["xs", 26],
-  ["sm", 31],
-  ["lg", 48],
-  ["xl", 56],
-  ["2xl", 64]
-] as const) {
+for (const [size, dimensions] of Object.entries(CONTROL_SIZES)) {
   assert(
-    ruleHas(`.pagination-${size} .page-link`, `height:${px}px`),
-    `.pagination-${size} page links must match the ${size} control height (${px}px)`
+    ruleHas(`.pagination-${size} .page-link`, `height:${dimensions.height}`),
+    `.pagination-${size} page links must use the calculated ${size} control height`
   );
 }
-for (const [size, px] of [
-  ["xs", 26],
-  ["sm", 31],
-  ["lg", 48],
-  ["xl", 56],
-  ["2xl", 64]
-] as const) {
+for (const [size, dimensions] of Object.entries(CONTROL_SIZES)) {
   assert(
-    ruleHas(`.btn-${size}`, `min-height:${px}px`) && ruleHas(`.form-control-${size}`, `min-height:${px}px`),
-    `.btn-${size} and .form-control-${size} must share one height (${px}px)`
+    ruleHas(`.btn-${size}`, `min-height:${dimensions.height}`) &&
+      ruleHas(`.form-control-${size}`, `min-height:${dimensions.height}`),
+    `.btn-${size} and .form-control-${size} must use the calculated shared height`
   );
 }
-assert(css.includes(".btn-sm.btn-icon") && css.includes("inline-size:31px"), "Small icon buttons should stay compact");
+assert(
+  ruleHas(".btn-sm.btn-icon", `inline-size:${CONTROL_SIZES.sm.height}`),
+  "Small icon buttons should stay at the calculated small control size"
+);
+assert(
+  css.includes(".ts-wrapper.multi .ts-control") && css.includes("align-content:center"),
+  "Tom Select multi controls should fit their chips in compact rows"
+);
+assert(
+  css.includes(".ts-control>input::placeholder") && css.includes("font-size:.9375em"),
+  "Tom Select placeholders should be slightly quieter than selected values"
+);
+assert(
+  ruleHas(".ts-wrapper .clear-button", "border:0") &&
+    ruleHas(".ts-wrapper .clear-button", "background:transparent") &&
+    ruleHas(".ts-wrapper .clear-button", "appearance:none"),
+  "Tom Select clear buttons should not render a native button box"
+);
+assert(
+  css.includes(".ts-control>input") && css.includes("height:1lh") && css.includes("align-self:center"),
+  "Tom Select search input should remain centered while focused"
+);
+assert(
+  css.includes(".input-group>.ts-wrapper.form-select:not(:is(.form-select-xs") &&
+    css.includes(".input-group:not(.input-group-xs):not(.input-group-sm)"),
+  "Input groups should size Tom Select and native controls from the group"
+);
+assert(
+  css.includes(".form-floating>.form-control,.form-floating>.form-select") &&
+    css.includes(`padding-block:calc(${CONTROL_SIZES.md.paddingY} + 1.375rem) ${CONTROL_SIZES.md.paddingY}`) &&
+    css.includes(`min-height:calc(${CONTROL_SIZES.md.height} + 1.375rem)`),
+  "Floating labels should retain their reserved label and text rows"
+);
+assert(
+  css.includes(".form-select:not(:is(.form-select-xs") && !css.includes(".form-select:not([class*='form-select-'])"),
+  "Native select markers must not be treated as size modifiers"
+);
+assert(
+  css.includes(".form-control-color.form-control-sm") &&
+    css.includes(`inline-size:${CONTROL_SIZES.sm.height}`) &&
+    css.includes(`height:${CONTROL_SIZES.sm.height}`),
+  "Color inputs should use the shared control size scale"
+);
+assert(
+  css.includes(".form-check-sm,.form-switch-sm,.form-radio-sm") &&
+    css.includes("align-items:center") &&
+    css.includes(".form-check-sm .form-check-label") &&
+    css.includes(".form-radio-xl input"),
+  "Checkboxes, radios, and switches should center and size with their row modifier"
+);
 assert(ruleHas("form", "margin:0"), "Forms should not add default block margin");
 assert(
   ruleHas(".badge-warning", "color:var(--aksara-warning-foreground,rgb(28 26 24))"),
@@ -826,15 +857,19 @@ assert(
   "Button group active button should rise above collapsed borders"
 );
 assert(
-  css.includes(".btn-group-sm>.btn") && css.includes("min-height:31px") && css.includes("font-size:.8125rem"),
+  css.includes(".btn-group-sm>.btn") &&
+    css.includes(`min-height:${CONTROL_SIZES.sm.height}`) &&
+    css.includes(`font-size:${CONTROL_SIZES.sm.fontSize}`),
   "Button group small modifier should make child buttons small"
 );
 assert(
-  css.includes(".btn-group-lg>.btn") && css.includes("min-height:48px") && css.includes("font-size:1.0625rem"),
+  css.includes(".btn-group-lg>.btn") &&
+    css.includes(`min-height:${CONTROL_SIZES.lg.height}`) &&
+    css.includes(`font-size:${CONTROL_SIZES.lg.fontSize}`),
   "Button group large modifier should make child buttons large"
 );
 assert(
-  ruleHas(".input-group", "border:1px solid var(--aksara-border)") &&
+  ruleHas(".input-group", "border:var(--aksara-control-border-width,1px) solid var(--aksara-border)") &&
     css.includes(".input-group:focus-within") &&
     css.includes(".input-group>.btn") &&
     ruleHas(".input-group-text", "border:0") &&
@@ -996,19 +1031,13 @@ for (const selector of [
 // Textareas autogrow by default (opt out with data-autogrow="false") and never shrink below one row.
 assert(js.includes('textarea.form-control:not([data-autogrow="false"])'), "Textareas must autogrow by default");
 assert(
-  /textarea\.form-control \{[^}]*min-height:max\(42px/.test(css),
+  ruleHas("textarea.form-control", `min-height:${CONTROL_SIZES.md.height}`),
   "Textarea must keep at least one row (input height)"
 );
-for (const [size, height] of [
-  ["xs", 26],
-  ["sm", 31],
-  ["lg", 48],
-  ["xl", 56],
-  ["2xl", 64]
-] as const) {
+for (const [size, dimensions] of Object.entries(CONTROL_SIZES)) {
   assert(
-    new RegExp(`textarea\\.form-control\\.form-control-${size} \\{[^}]*min-height:${height}px`).test(css),
-    `textarea.form-control-${size} must keep the ${height}px input height as its minimum`
+    ruleHas(`textarea.form-control.form-control-${size}`, `min-height:${dimensions.height}`),
+    `textarea.form-control-${size} must use the calculated matching input height as its minimum`
   );
 }
 assert(!UI.Textarea({ rows: 2 }).includes("data-autogrow"), "Textarea autogrows without extra attributes");

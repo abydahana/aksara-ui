@@ -35,6 +35,11 @@ const ALLOWED_PREFIXES = [
   "docs-", // docs site shell and preview frames, styled by src/docs/assets/docs.css (not shipped)
   "demo-" // hooks for example-page scripts only, never meant to be styled by the library
 ];
+const ALLOWED_NO_STYLE_CLASSES = new Set([
+  "carousel-auto-height", // JavaScript behavior option; the carousel script owns its sizing.
+  "form-select-native", // JavaScript enhancement opt-out; native select keeps .form-select styles.
+  "variant-form-select" // JavaScript behavior hook for dropdown-select's form variant.
+]);
 
 function walk(target: string, ext: string): string[] {
   if (!fs.existsSync(target)) return [];
@@ -157,7 +162,7 @@ function checkClasses(index: StylesheetIndex): void {
   for (const file of docsFiles()) {
     const unknown = new Set<string>();
     for (const token of extractClassTokens(fs.readFileSync(file, "utf8"))) {
-      if (!isAllowed(token) && !resolves(token)) unknown.add(token);
+      if (!isAllowed(token) && !ALLOWED_NO_STYLE_CLASSES.has(token) && !resolves(token)) unknown.add(token);
     }
     if (unknown.size > 0) failures.push(`${path.relative(root, file)}: ${[...unknown].join(" ")}`);
   }

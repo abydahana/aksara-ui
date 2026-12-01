@@ -9,7 +9,120 @@ import {
   withImportant
 } from "../aksara";
 
+/** Editable source values for every semantic control size. Heights are integer CSS pixels. */
+const CONTROL_SIZE_SOURCE = {
+  xs: {
+    height: 24,
+    fontSize: ".75rem",
+    paddingX: ".375rem",
+    choice: ".875rem",
+    switch: "1.75rem",
+    switchThumbInset: "2px",
+    inputGroupButtonMargin: "3px",
+    inputGroupButtonGap: "2px"
+  },
+  sm: {
+    height: 28,
+    fontSize: ".875rem",
+    paddingX: ".5rem",
+    choice: "1rem",
+    switch: "2rem",
+    switchThumbInset: "2px",
+    inputGroupButtonMargin: "3px",
+    inputGroupButtonGap: "2px"
+  },
+  md: {
+    height: 34,
+    fontSize: "1rem",
+    paddingX: ".75rem",
+    choice: "1.125rem",
+    switch: "2.25rem",
+    switchThumbInset: "2px",
+    inputGroupButtonMargin: "3px",
+    inputGroupButtonGap: "2px"
+  },
+  lg: {
+    height: 42,
+    fontSize: "1.125rem",
+    paddingX: "1rem",
+    choice: "1.25rem",
+    switch: "2.5rem",
+    switchThumbInset: "2px",
+    inputGroupButtonMargin: "3px",
+    inputGroupButtonGap: "2px"
+  },
+  xl: {
+    height: 52,
+    fontSize: "1.25rem",
+    paddingX: "1.25rem",
+    choice: "1.375rem",
+    switch: "2.75rem",
+    switchThumbInset: "2px",
+    inputGroupButtonMargin: "3px",
+    inputGroupButtonGap: "2px"
+  },
+  "2xl": {
+    height: 64,
+    fontSize: "1.5rem",
+    paddingX: "1.5rem",
+    choice: "1.5rem",
+    switch: "3rem",
+    switchThumbInset: "2px",
+    inputGroupButtonMargin: "3px",
+    inputGroupButtonGap: "2px"
+  }
+} as const;
+
+/** Controls inherit the framework's default line-height; it is not part of the size scale. */
+const CONTROL_LINE_HEIGHT = 1.5;
+
+/** Scale a CSS length by a build-time number (used for font-size × line-height). */
+export function scaleControlLength(length: string, factor: number): string {
+  const match = length.match(/^(-?(?:\d+\.?\d*|\.\d+))(px|rem|em)$/);
+  if (!match) throw new Error(`[Aksara UI Build Error] Unsupported control size length: ${length}`);
+  const amount = Number(match[1]) * factor;
+  const normalized = Number.isInteger(amount) ? String(amount) : String(Number(amount.toFixed(6)));
+  return `${normalized}${match[2]}`;
+}
+
+function controlPaddingY(source: (typeof CONTROL_SIZE_SOURCE)[ControlSize]): string {
+  const match = source.fontSize.match(/^(-?(?:\d+\.?\d*|\.\d+))(px|rem|em)$/);
+  if (!match) throw new Error(`[Aksara UI Build Error] Unsupported control font size: ${source.fontSize}`);
+  const unit = match[2] === "px" ? 1 : 16;
+  const lineBox = Number(match[1]) * unit * CONTROL_LINE_HEIGHT;
+  const padding = (source.height - lineBox - 2) / 2;
+  if (padding < 0) {
+    throw new Error(`[Aksara UI Build Error] Control height ${source.height}px is too small for ${source.fontSize}`);
+  }
+  return `${padding}px`;
+}
+
+/** Shared control dimensions for the base CSS, modifiers, and generated styles. */
+type ControlSize = keyof typeof CONTROL_SIZE_SOURCE;
+type GeneratedControlSize = Omit<(typeof CONTROL_SIZE_SOURCE)[ControlSize], "height"> & {
+  height: string;
+  paddingY: string;
+  lineHeight: number;
+};
+
+export const CONTROL_SIZES = Object.fromEntries(
+  Object.entries(CONTROL_SIZE_SOURCE).map(([size, source]) => [
+    size,
+    { ...source, height: `${source.height}px`, paddingY: controlPaddingY(source), lineHeight: CONTROL_LINE_HEIGHT }
+  ])
+) as Record<ControlSize, GeneratedControlSize>;
+
 export const baseTokens: Record<string, string> = {
+  "--aksara-control-border-width": "1px",
+  ...Object.fromEntries(
+    Object.entries(CONTROL_SIZES).flatMap(([size, value]) => [
+      [`--aksara-control-${size}-height`, value.height],
+      [`--aksara-control-${size}-font-size`, value.fontSize],
+      [`--aksara-control-${size}-line-height`, String(value.lineHeight)],
+      [`--aksara-control-${size}-padding-y`, value.paddingY],
+      [`--aksara-control-${size}-padding-x`, value.paddingX]
+    ])
+  ),
   "--aksara-border-width": "1px",
   "--aksara-radius": "1rem",
   "--aksara-radius-2xs": ".125rem",
@@ -176,7 +289,8 @@ export const makeImportant = withImportant;
 export const conflictingDefinitions: string[] = [];
 
 export function add(name: string, declarations: string): void {
-  const finalDeclarations = shouldAddImportant(name) ? makeImportant(declarations) : declarations;
+  const finalDeclarations =
+    declarations.trim().length === 0 ? "" : shouldAddImportant(name) ? makeImportant(declarations) : declarations;
   const existing = utilityMap.get(name);
   if (existing !== undefined) {
     // First definition wins; a different redefinition is a generator bug, not a no-op.
@@ -185,16 +299,17 @@ export function add(name: string, declarations: string): void {
     return;
   }
   utilityMap.set(name, finalDeclarations);
-  rules.push(rule(name, finalDeclarations));
+  if (finalDeclarations.length > 0) rules.push(rule(name, finalDeclarations));
 }
 
 /** Emits one rule for a utility and its alias (e.g. `rounded-4` / `radius-4`). */
 export function addWithAlias(name: string, alias: string, declarations: string): void {
   if (utilityMap.has(name) || utilityMap.has(alias)) return;
-  const finalDeclarations = shouldAddImportant(name) ? makeImportant(declarations) : declarations;
+  const finalDeclarations =
+    declarations.trim().length === 0 ? "" : shouldAddImportant(name) ? makeImportant(declarations) : declarations;
   utilityMap.set(name, finalDeclarations);
   utilityMap.set(alias, finalDeclarations);
-  rules.push(`.${escapeClass(name)},.${escapeClass(alias)}{${finalDeclarations}}`);
+  if (finalDeclarations.length > 0) rules.push(`.${escapeClass(name)},.${escapeClass(alias)}{${finalDeclarations}}`);
 }
 
 /**
@@ -223,6 +338,7 @@ export function orderDirectionalRules(list: string[], includeAtRules = false): s
 }
 
 export function addRaw(selector: string, declarations: string): void {
+  if (declarations.trim().length === 0) return;
   rules.push(`${selector}{${declarations}}`);
 }
 

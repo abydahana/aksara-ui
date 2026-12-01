@@ -7,9 +7,9 @@
 A CSS and TypeScript UI framework that runs from static files. You get Bootstrap-style component classes and Tailwind-style utilities, with no build step required in production.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@abydahana/aksara-ui@1.5.1/dist/aksara.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@abydahana/aksara-ui@1.5.5/dist/aksara.min.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css" />
-<script src="https://cdn.jsdelivr.net/npm/@abydahana/aksara-ui@1.5.1/dist/aksara.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@abydahana/aksara-ui@1.5.5/dist/aksara.min.js"></script>
 ```
 
 That's the whole setup. `aksara.min.css` is about 40 KB gzipped and `aksara.min.js` about 31 KB gzipped.
@@ -109,7 +109,7 @@ When [Tom Select](https://tom-select.js.org) is on the page, every `select.form-
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/tom-select@2.7.0/dist/js/tom-select.complete.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@abydahana/aksara-ui@1.5.1/dist/aksara.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@abydahana/aksara-ui@1.5.5/dist/aksara.min.js"></script>
 ```
 
 With a bundler, register it once:

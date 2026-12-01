@@ -25,11 +25,11 @@ import {
 import { addExtras } from "./css/extras";
 import { addAppComponents, addComponents, addComponentVariants, addSelectEnhancer, addSheets } from "./css/components";
 import { preflight } from "./css/preflight";
-import { addVariants, scanComponentRuntimeClasses } from "./css/variants";
+import { addVariants } from "./css/variants";
 
 // CSS generator entry point. Rule ORDER matters (later rules win at equal specificity):
 // components -> utilities (borders before colors: `.border` resets the color) ->
-// responsive/state variants -> precompiled runtime classes of Aksara's components.
+// responsive/state variants. Arbitrary utilities stay runtime-generated on demand.
 
 const mdiPackageDir = path.join(root, "node_modules/@mdi/font");
 const mdiCssFile = path.join(mdiPackageDir, "css/materialdesignicons.min.css");
@@ -60,8 +60,10 @@ function buildCss(): string {
   addComponentVariants();
   addSelectEnhancer();
   addSheets();
-  addAppComponents();
   addExtras();
+  // App-level control sizing runs last so file, number, native select, and enhanced-select
+  // specializations all inherit the same shared size tokens after their base styles exist.
+  addAppComponents();
   const utilitiesStart = rules.length;
   addSpacing();
   addSizing();
@@ -78,7 +80,6 @@ function buildCss(): string {
   // order the families above are generated in
   rules.splice(utilitiesStart, rules.length - utilitiesStart, ...orderDirectionalRules(rules.slice(utilitiesStart)));
   addVariants();
-  scanComponentRuntimeClasses();
   return `${banner()}${preflight()}${mergeAdjacentRules(rules).join("")}`;
 }
 
