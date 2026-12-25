@@ -707,21 +707,21 @@ Hover the buttons: the second row runs at `.6s` with a linear curve.
       <tr><th class="w-[24%]">Token</th><th>Default</th><th class="w-[26%]">Used by</th></tr>
     </thead>
     <tbody>
-      <tr><td><code>--aksara-font-sans</code></td><td><code>Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif</code></td><td><code>body</code>, <code>font-sans</code></td></tr>
+      <tr><td><code>--aksara-font-sans</code></td><td><code>"DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif</code></td><td><code>body</code>, <code>font-sans</code></td></tr>
       <tr><td><code>--aksara-font-mono</code></td><td><code>ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace</code></td><td><code>font-mono</code>, <code>kbd</code>, copy fields</td></tr>
     </tbody>
   </table>
 </div>
 ::end
 
-Aksara does not download any font. Inter is used when it is installed or loaded by the page; otherwise the system stack takes over. To use a web font, load it and point the token at it:
+Aksara does not download any font. DM Sans is used when it is installed or loaded by the page; otherwise the system stack takes over. To use a web font, load it and point the token at it:
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
   rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+  href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400;500&display=swap"
 />
 <link rel="stylesheet" href="aksara.min.css" />
 <link rel="stylesheet" href="brand.css" />
@@ -732,7 +732,7 @@ Aksara does not download any font. Inter is used when it is installed or loaded 
 :root,
 [data-theme="light"],
 .light {
-  --aksara-font-sans: "Inter", system-ui, sans-serif;
+  --aksara-font-sans: "DM Sans", system-ui, sans-serif;
   --aksara-font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 ```

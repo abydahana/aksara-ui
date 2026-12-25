@@ -701,7 +701,7 @@ Button({ label: "Open", attributes: { "data-modal": "#staticModal", "data-modal-
 
 ## Draggable Header
 
-The `.modal-header` is a drag handle by default: the dialog follows the pointer and stays inside the viewport, and its position resets when it closes. Buttons, links, inputs and anything marked `data-no-drag` inside the header still work normally. Turn dragging off with `data-modal-draggable="false"` on the modal or the trigger, or `draggable: false` in JavaScript.
+The `.modal-header` is a drag handle by default: the dialog follows the pointer, also past the edges of the screen, where a piece of its header always stays in view to drag it back by. Its position resets when it closes. Buttons, links, inputs and anything marked `data-no-drag` inside the header still work normally. Turn dragging off with `data-modal-draggable="false"` on the modal or the trigger, or `draggable: false` in JavaScript.
 
 ::html
 <div class="docs-preview">

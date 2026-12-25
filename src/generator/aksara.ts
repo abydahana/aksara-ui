@@ -439,6 +439,46 @@ export class Modal extends Component {
     if (!header) return;
 
     this.on(header, "pointerdown", (event: Event) => this.startDrag(event as PointerEvent));
+    this.on(window, "resize", () => this.keepInReach());
+  }
+
+  /** How far the dialog was dragged from its place. */
+  dragOffset(): { x: number; y: number } {
+    const read = (name: string): number => Number.parseFloat(this.dialog?.style.getPropertyValue(name) ?? "") || 0;
+    return { x: read("--aksara-modal-x"), y: read("--aksara-modal-y") };
+  }
+
+  /**
+   * How far the dialog may be dragged: past every edge of the screen, as long as a piece of its header
+   * stays in view to drag it back by (wide enough to reach past the close button).
+   */
+  dragLimits(): Pick<DragState, "minX" | "maxX" | "minY" | "maxY"> | null {
+    const header = this.dialog?.querySelector<HTMLElement>(".modal-header");
+    if (!this.dialog || !header) return null;
+
+    const reachX = 120;
+    const reachY = 32;
+    const offset = this.dragOffset();
+    const dialog = this.dialog.getBoundingClientRect();
+    const handle = header.getBoundingClientRect();
+    return {
+      minX: reachX - (dialog.right - offset.x),
+      maxX: window.innerWidth - reachX - (dialog.left - offset.x),
+      minY: reachY - (handle.bottom - offset.y),
+      maxY: window.innerHeight - reachY - (handle.top - offset.y)
+    };
+  }
+
+  /** Brings a dragged dialog back within reach after the window became smaller. */
+  keepInReach(): void {
+    const { x, y } = this.dragOffset();
+    const limits = this.isOpen && (x || y) ? this.dragLimits() : null;
+    if (limits) this.moveTo(x, y, limits);
+  }
+
+  moveTo(x: number, y: number, limits: Pick<DragState, "minX" | "maxX" | "minY" | "maxY">): void {
+    this.dialog?.style.setProperty("--aksara-modal-x", `${clamp(x, limits.minX, limits.maxX)}px`);
+    this.dialog?.style.setProperty("--aksara-modal-y", `${clamp(y, limits.minY, limits.maxY)}px`);
   }
 
   startDrag(event: PointerEvent): void {
@@ -447,12 +487,10 @@ export class Modal extends Component {
     const target = event.target instanceof Element ? event.target : null;
     if (target?.closest("button,a,input,select,textarea,label,[data-modal-close],[data-no-drag]")) return;
 
-    const originX = Number.parseFloat(this.dialog.style.getPropertyValue("--aksara-modal-x")) || 0;
-    const originY = Number.parseFloat(this.dialog.style.getPropertyValue("--aksara-modal-y")) || 0;
-    const rect = this.dialog.getBoundingClientRect();
-    const baseLeft = rect.left - originX;
-    const baseTop = rect.top - originY;
-    const padding = 8;
+    const limits = this.dragLimits();
+    if (!limits) return;
+
+    const origin = this.dragOffset();
     const move = (moveEvent: PointerEvent) => this.drag(moveEvent);
     const end = () => {
       document.removeEventListener("pointermove", move as EventListener);
@@ -463,14 +501,11 @@ export class Modal extends Component {
     };
 
     this.dragState = {
-      originX,
-      originY,
+      originX: origin.x,
+      originY: origin.y,
       pointerX: event.clientX,
       pointerY: event.clientY,
-      minX: padding - baseLeft,
-      maxX: window.innerWidth - padding - rect.width - baseLeft,
-      minY: padding - baseTop,
-      maxY: window.innerHeight - padding - rect.height - baseTop
+      ...limits
     };
 
     this.dialog.classList.add("is-dragging");
@@ -483,19 +518,11 @@ export class Modal extends Component {
   drag(event: PointerEvent): void {
     if (!this.dialog || !this.dragState) return;
 
-    const nextX = clamp(
+    this.moveTo(
       this.dragState.originX + event.clientX - this.dragState.pointerX,
-      this.dragState.minX,
-      this.dragState.maxX
-    );
-    const nextY = clamp(
       this.dragState.originY + event.clientY - this.dragState.pointerY,
-      this.dragState.minY,
-      this.dragState.maxY
+      this.dragState
     );
-
-    this.dialog.style.setProperty("--aksara-modal-x", `${nextX}px`);
-    this.dialog.style.setProperty("--aksara-modal-y", `${nextY}px`);
   }
 
   resetPosition(): void {

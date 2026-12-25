@@ -388,7 +388,7 @@ export function addTypography(): void {
   }).forEach(([name, declarations]) => add(name, declarations));
   Object.entries({
     "font-sans":
-      'font-family:var(--aksara-font-sans,Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif)',
+      'font-family:var(--aksara-font-sans,"DM Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif)',
     "font-serif": "font-family:ui-serif,Georgia,Cambria,serif",
     "font-mono":
       'font-family:var(--aksara-font-mono,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace)',

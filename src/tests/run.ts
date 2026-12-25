@@ -919,6 +919,7 @@ assert(
   "Modal draggable data API missing"
 );
 assert(js.includes("startDrag(event)"), "Modal draggable behavior missing");
+assert(js.includes("dragLimits()"), "A modal must be draggable past the edges of the screen");
 assert(js.includes("--aksara-modal-x") && js.includes("--aksara-modal-y"), "Modal drag offset variables missing");
 assert(js.includes("data-offcanvas-close"), "Offcanvas close data API missing");
 assert(js.includes("data-dismiss"), "Universal dismiss data API missing");
@@ -1265,8 +1266,8 @@ assert(!/^\s*import\b/m.test(docsLoader), "Docs loader docs.js must not contain 
   }
 }
 
-assert(docsCss.includes("Inter"), "Docs CSS must use Inter font");
-assert(css.includes("Inter"), "Base CSS must include Inter in font stack");
+assert(docsCss.includes("DM Sans"), "Docs CSS must use DM Sans font");
+assert(css.includes("DM Sans"), "Base CSS must include DM Sans in font stack");
 assert(js.includes("setTheme"), "Aksara runtime must export setTheme");
 assert(js.includes("getTheme"), "Aksara runtime must export getTheme");
 assert(js.includes("initTheme"), "Aksara runtime must export initTheme");
